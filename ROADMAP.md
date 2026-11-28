@@ -121,6 +121,10 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 - The Physics Classroom: https://www.physicsclassroom.com/ — diagrams, guided measurement and concept checks.
 - OpenStax: https://openstax.org/subjects/science and NASA: https://science.nasa.gov/ems/ — scientific background; verify links and source-specific licensing before reuse.
 
+### B2/B3 follow-up (0.2146)
+- [x] 44 localized glossary entries; explicit record-measurement action and fixed 0.5 s sample time for dynamic physics comparisons.
+- [ ] Full diagram coverage, missing prerequisite bridge lessons, independent browser verification and assessment of measured conclusions remain open.
+
 ## Next implementation milestone
 P0: finish B2/B3/B4 remaining teaching and measurement tasks; browser regression gate remains outstanding. Defer Level 8.
 
