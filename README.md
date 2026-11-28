@@ -1,5 +1,7 @@
 # 3D Chemistry Lab — Beta 0.2117
 
+**Development roadmap:** [ROADMAP.md](ROADMAP.md) — consolidated beginner-to-quantum learning pathway, existing scientific backlog and test priorities.
+
 A modular browser-based chemistry laboratory and ten-level Chemistry Quest educational game. Includes HU/DE/EN support, periodic table, isotope browser, materials, reaction and physics labs, and 2D/3D molecule tools. The sections below retain earlier release notes.
 
 ## Beta 0.2117 – two-material phase comparison (grades 7–8)
