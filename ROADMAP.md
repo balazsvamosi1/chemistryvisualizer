@@ -77,6 +77,8 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 
 - [x] Batch A initial source fixes: representative lithium isotope, water geometry, bounded schematic liquid motion, fixed non-time graph labels, spectrum return, zero optical channels, pH categories, graph ticks and assessment position variation. Browser verification and remaining assessment/task fixes pending.
 
+- [x] Batch A2: two distinct settings of the same parameter required for guided experiment progression; comparison readouts, explicit animation cleanup, additional slider-specific explanations. Interaction evidence is not proof of understanding. Browser smoke tests and task-specific numerical criteria remain open.
+
 ### Batch B — educational framework (P0)
 - [ ] Ten-step lesson content: everyday curiosity; visual explanation; plain-language terms; explicit guided task; measured comparison; detailed theory; formula with worked example; varied practice; transfer to a new context; reliable further reading.
 - [ ] Three levels of explanation (beginner / school / advanced); progressive hints, glossary and prerequisite links, no hard locks; simple initial view with optional advanced controls. Start from observation, then formalism. Integrate existing Academy and Quest progress without deleting existing records.

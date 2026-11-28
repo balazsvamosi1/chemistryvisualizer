@@ -1,4 +1,4 @@
-# 3D Chemistry Lab — Beta 0.2142
+# 3D Chemistry Lab — Beta 0.2143
 
 **Development roadmap:** [ROADMAP.md](ROADMAP.md) — consolidated beginner-to-quantum learning pathway, existing scientific backlog and test priorities.
 
