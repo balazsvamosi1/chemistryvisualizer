@@ -58,8 +58,10 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 ## Progress 2026-11-28
 - [x] Beginner journey MVP source implementation: 11-level map, home Start/Continue, seven interactive starter lessons (levels 0–1), local state and related-lab links. Code/data checks passed; real browser and learner validation pending. Levels 2–10 remain planned, not completed.
 
+- [x] Level 2 atom foundations (parts, charge, elements); Level 3 molecular foundations (formulas, bonding, ions, shape); Level 1 logarithmic scale explorer. Existing lab engines untouched; source/data checks only.
+
 ## Next implementation milestone
-P0: validate the starter journey in Chromium and mobile, fix navigation/animation regressions, then add Level 2–3 atom and molecule foundations plus the scale explorer. Preserve local progress and free exploration.
+P0: validate levels 0–3 in Chromium/mobile, then add Level 4 chemical change, Level 5 measurement and mathematics, and Level 6 classical physics foundations. Preserve existing lab engines and progress.
 
 ## Constraints
 Keep the static GitHub Pages experience and existing features; preserve Apache-2.0 compatibility and audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.
