@@ -60,8 +60,10 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 
 - [x] Level 2 atom foundations (parts, charge, elements); Level 3 molecular foundations (formulas, bonding, ions, shape); Level 1 logarithmic scale explorer. Existing lab engines untouched; source/data checks only.
 
+- [x] Level 4 chemical change and Level 5 measurement/math: eleven guided lessons with interactive illustrations; browser validation pending.
+
 ## Next implementation milestone
-P0: validate levels 0–3 in Chromium/mobile, then add Level 4 chemical change, Level 5 measurement and mathematics, and Level 6 classical physics foundations. Preserve existing lab engines and progress.
+P0: validate levels 0–5 in Chromium/mobile, then add Level 6 classical physics and Level 7 waves and light. Preserve existing lab engines and progress.
 
 ## Constraints
 Keep the static GitHub Pages experience and existing features; preserve Apache-2.0 compatibility and audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.
