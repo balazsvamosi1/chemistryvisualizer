@@ -85,6 +85,8 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 - [ ] Visual explanatory panels (annotated diagrams, comparison cards, real-world examples), separate from the experimental canvas. One primary action, progress stepper, mobile responsiveness and reduced motion.
 - [ ] Assessment beyond binary recognition: numerical, matching, ordering, prediction/observation and transfer; use alternative questions and meaningful feedback. Learner tests and independent teacher review required before any claim of mastery.
 
+- [x] Batch B1: all 44 lessons have localized everyday examples, beginner concepts, specific experiment missions and advanced examples/model limits; selectable depth, four-step indicator and 10 numeric answer inputs. Source/data checks only. Actual annotated scientific diagrams, glossary, matching/ordering, task-specific measured results and browser/learner verification remain open for B2.
+
 ### Batch C — Levels 0–1 (P1)
 - [ ] Discovery table: draggable objects, water tank, balance and graduated cylinder; compare material properties (magnetism, conduction, elasticity). Reuse existing material/density data.
 - [ ] Particle lab: continuous heating/cooling; particle interaction, liquid rearrangement, two-chamber diffusion, pressure/volume; macro/micro side by side. Reuse MD where physically valid, label simplified models.
@@ -118,7 +120,7 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 - OpenStax: https://openstax.org/subjects/science and NASA: https://science.nasa.gov/ems/ — scientific background; verify links and source-specific licensing before reuse.
 
 ## Next implementation milestone
-P0: complete Batch A, then Batch B; defer Level 8 until the recovery release gate. Existing scientific backlog above remains intact.
+P0: outstanding A browser verification; Batch B2 visual diagrams, glossary, assessment diversity and experiment-specific evidence; defer Level 8 until the recovery release gate. Existing scientific backlog above remains intact.
 
 ## Constraints
 Keep the static GitHub Pages experience and existing features; preserve Apache-2.0 compatibility and audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.
