@@ -162,6 +162,11 @@ Source-review score estimate 7.25/10 (L0 7.5, L1 7, L2 7.5, L3 7, L4 6, L5 7.5, 
 - [x] Source checks: seven valence-electron balances and 33 separation configurations preserve both components. HU/DE/EN labels; optional expandable panels. 
 - [ ] Real process apparatus, temperature-dependent separation and interactions, valence-shell/orbital fidelity, integration with full periodic table/molecule builder, browser and learner testing remain open. CHEM-4–7 follow-up remains open.
 
+### CHEM-4/5/6 follow-up (0.2151)
+- [x] Five optional interactive lesson supplements: first-order Arrhenius kinetics, Zn/Cu redox electron accounting, schematic ion hydration, approximate temperature-dependent NaCl/KNO3 equilibrium solubility, limiting-reagent stoichiometry.
+- [x] 364 direct numerical conservation checks across parameter grids; model-specific limits documented. Solubility table is rounded illustrative textbook data; independent reference provenance still required.
+- [ ] Real laboratory validation, broader reaction orders, detailed hydration dynamics, existing lab integration, adaptive assessment, spectroscopy (CHEM-7), and browser/learner testing remain open.
+
 ## Next implementation milestone
 P0: CHEM-1 browser validation, remaining B2/B3/B4 and physics bridge work; proceed CHEM-2–7 in batches; Level 8 deferred.
 
