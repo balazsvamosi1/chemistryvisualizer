@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-const panels={homeTab:'homeSection',periodTab:'periodSection',moleculeTab:'moleculeSection',reactionTab:'reactionSection',huntTab:'huntSection',materialsTab:'materialsSection',densityTab:'densitySection',bunsenTab:'bunsenSection',stoichTab:'stoichSection',acidBaseTab:'acidBaseSection',physicsTab:'physicsSection',specTab:'specSection',curriculumTab:'curriculumSection',miniGamesTab:'miniGamesSection',gameTab:'gameSection',mazeTab:'mazeSection'};
+const panels={homeTab:'homeSection',periodTab:'periodSection',moleculeTab:'moleculeSection',reactionTab:'reactionSection',huntTab:'huntSection',materialsTab:'materialsSection',densityTab:'densitySection',bunsenTab:'bunsenSection',stoichTab:'stoichSection',acidBaseTab:'acidBaseSection',physicsTab:'physicsSection',specTab:'specSection',quantumMaterialsTab:'quantumMaterialsSection',curriculumTab:'curriculumSection',miniGamesTab:'miniGamesSection',gameTab:'gameSection',mazeTab:'mazeSection'};
 const $=id=>document.getElementById(id),tabs=Object.keys(panels).filter(id=>$(id)&&$(id).getAttribute('style')!=='display:none!important');
 let selected='homeTab';
 let visibleGroup='explore';
@@ -10,7 +10,7 @@ const groupDefinitions=[
  {key:'explore',items:['periodTab','moleculeTab','materialsTab','densityTab','homeTab']},
  {key:'experiment',items:['bunsenTab','stoichTab','acidBaseTab','physicsTab']},
  {key:'learn',items:['curriculumTab','miniGamesTab','gameTab','mazeTab']},
- {key:'advanced',items:['specTab']}
+ {key:'advanced',items:['specTab','quantumMaterialsTab']}
 ];
 const groupNames={
  hu:{explore:'Felfedezés',experiment:'Kísérletek',learn:'Tanulás és játék',advanced:'Haladó'},

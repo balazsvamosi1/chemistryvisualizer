@@ -23,6 +23,7 @@ const cards=[
 [2,'gameTab',['Chemistry Quest','Chemistry Quest','Chemistry Quest'],['Kitalált kalandjáték kémiai feladatokkal.','Fiktives Abenteuerspiel mit Chemieaufgaben.','Fictional adventure with chemistry challenges.']],
 [2,'mazeTab',['Reakció-labirintus','Reaktionslabyrinth','Reaction Maze'],['Gyűjts atomokat kvízekkel a játékban.','Sammle Atome durch Quizfragen im Spiel.','Collect atoms by answering quizzes.']],
 [3,'physicsTab',['Molekulafizika','Molekülphysik','Molecular physics'],['Referenciaadatok; néhány funkcióhoz helyi szerver kell.','Referenzdaten; manche Funktionen brauchen einen lokalen Server.','Reference data; some features need a local server.']],
+[3,'quantumMaterialsTab',['Kvantumanyag-labor','Quantenmateriallabor','Quantum Materials Lab'],['Elektron- és iontranszport, kristályhibák, fononok és alagúthatás.','Elektronen- und Ionentransport, Kristallfehler, Phononen und Tunneleffekt.','Electron and ion transport, defects, phonons and tunneling.']],
 [3,'specTab',['Spekulatív fizika','Spekulative Physik','Speculative physics'],['Válaszd szét a bevett tudományt és a feltételezéseket.','Unterscheide gesicherte Physik von Hypothesen.','Compare established physics with hypotheses.']]
 ];
 const make=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e;};
