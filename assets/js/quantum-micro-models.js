@@ -38,5 +38,7 @@ const atoms=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++)for(c
 }
 function diatomic(q,K,m1,m2,branch){const A=K*(1/m1+1/m2),B=Math.sqrt(Math.max(0,A*A-4*K*K/(m1*m2)*Math.sin(q/2)**2));return Math.sqrt(Math.max(0,A+(branch==='optical'?B:-B)));}
 function spectralRGB(l){if(l<380||l>750)return null;let r=0,g=0,b=0;if(l<440){r=(440-l)/60;b=1;}else if(l<490){g=(l-440)/50;b=1;}else if(l<510){g=1;b=(510-l)/20;}else if(l<580){r=(l-510)/70;g=1;}else if(l<645){r=1;g=(645-l)/65;}else r=1;const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(750-l)/50:1;return [r,g,b].map(x=>Math.round(255*Math.pow(x*f,.8)));}
-global.QMMicroModels={referenceCell,diatomic,spectralRGB,barrierWave,fermi,dotDensity,bands,dotEnergy,spinSweep,spinStats,optical,bcs,inverse};
+function displacement(vectors){if(!vectors.length)return {msd:0,mean:[0,0,0],variance:0};const n=vectors.length,mean=[0,0,0];let msd=0;for(const v of vectors){for(let j=0;j<3;j++)mean[j]+=v[j]/n;msd+=v.reduce((s,x)=>s+x*x,0)/n;}return {msd,mean,variance:Math.max(0,msd-mean.reduce((s,x)=>s+x*x,0))};}
+function london(T,Tc,lambda0,depth){if(T>=Tc)return {lambda:Infinity,ratio:1,superfluid:0};const f=1-(T/Tc)**4,lambda=lambda0/Math.sqrt(f);return {lambda,ratio:Math.exp(-depth/lambda),superfluid:f};}
+global.QMMicroModels={displacement,london,referenceCell,diatomic,spectralRGB,barrierWave,fermi,dotDensity,bands,dotEnergy,spinSweep,spinStats,optical,bcs,inverse};
 })(typeof globalThis!=='undefined'?globalThis:window);
