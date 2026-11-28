@@ -62,8 +62,10 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 
 - [x] Level 4 chemical change and Level 5 measurement/math: eleven guided lessons with interactive illustrations; browser validation pending.
 
+- [x] Level 6 physics foundations: eight guided lessons and an independent reusable lab for motion, net force, sliding friction, energy, springs, thermal motion, Coulomb force and potential. Numerical checks passed; browser validation pending.
+
 ## Next implementation milestone
-P0: validate levels 0–5 in Chromium/mobile, then add Level 6 classical physics and Level 7 waves and light. Preserve existing lab engines and progress.
+P0: validate levels 0–6 in Chromium/mobile, then Level 7 waves and light (wave speed, frequency, phase, interference, standing waves, spectrum).
 
 ## Constraints
 Keep the static GitHub Pages experience and existing features; preserve Apache-2.0 compatibility and audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.
