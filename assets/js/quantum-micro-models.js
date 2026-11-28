@@ -25,5 +25,18 @@ return {re:w[0],im:w[1],density:w[0]**2+w[1]**2,T:tr*tr+ti*ti};
 }
 function fermi(E,mu,T){if(T<=0)return E<mu?1:E>mu?0:.5;const x=(E-mu)/(8.617333262e-5*T);return x>700?0:x< -700?1:1/(1+Math.exp(x));}
 function dotDensity(x,y,z,nx,ny,nz,L){if([x,y,z].some(v=>v<0||v>L))return 0;return 8/L**3*(Math.sin(nx*Math.PI*x/L)*Math.sin(ny*Math.PI*y/L)*Math.sin(nz*Math.PI*z/L))**2;}
-global.QMMicroModels={barrierWave,fermi,dotDensity,bands,dotEnergy,spinSweep,spinStats,optical,bcs,inverse};
+// Representative ideal conventional cells. Dimensions in angstroms; not refined measurements.
+function referenceCell(name){
+const fcc=[[0,0,0],[0,.5,.5],[.5,0,.5],[.5,.5,0]],wrap=v=>v-Math.floor(v);
+let a,c,basis,hex=false;
+if(name==='TiO2'){a=4.594;c=2.959;const u=.305;basis=[['Ti',0,0,0],['Ti',.5,.5,.5],['O',u,u,0],['O',1-u,1-u,0],['O',.5+u,.5-u,.5],['O',.5-u,.5+u,.5]];}
+else if(name==='ZnO'){a=3.25;c=5.207;hex=true;basis=[['Zn',0,0,0],['Zn',2/3,1/3,.5],['O',0,0,.382],['O',2/3,1/3,.882]];}
+else if(name==='NiO'){a=c=4.177;basis=[...fcc.map(v=>['Ni',...v]),...fcc.map(v=>['O',wrap(v[0]+.5),v[1],v[2]])];}
+else if(name==='CeO2'){a=c=5.411;basis=fcc.map(v=>['Ce',...v]);for(const x of [.25,.75])for(const y of [.25,.75])for(const z of [.25,.75])basis.push(['O',x,y,z]);}
+else return null;
+const atoms=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++)for(const [el,x,y,z] of basis){const X=i+x,Y=j+y;atoms.push({el,x:a*(X-(hex?.5*Y:0)),y:a*Y*(hex?Math.sqrt(3)/2:1),z:c*(k+z)});}return atoms;
+}
+function diatomic(q,K,m1,m2,branch){const A=K*(1/m1+1/m2),B=Math.sqrt(Math.max(0,A*A-4*K*K/(m1*m2)*Math.sin(q/2)**2));return Math.sqrt(Math.max(0,A+(branch==='optical'?B:-B)));}
+function spectralRGB(l){if(l<380||l>750)return null;let r=0,g=0,b=0;if(l<440){r=(440-l)/60;b=1;}else if(l<490){g=(l-440)/50;b=1;}else if(l<510){g=1;b=(510-l)/20;}else if(l<580){r=(l-510)/70;g=1;}else if(l<645){r=1;g=(645-l)/65;}else r=1;const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(750-l)/50:1;return [r,g,b].map(x=>Math.round(255*Math.pow(x*f,.8)));}
+global.QMMicroModels={referenceCell,diatomic,spectralRGB,barrierWave,fermi,dotDensity,bands,dotEnergy,spinSweep,spinStats,optical,bcs,inverse};
 })(typeof globalThis!=='undefined'?globalThis:window);
