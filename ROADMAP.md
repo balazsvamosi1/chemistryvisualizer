@@ -56,7 +56,7 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 - [ ] Higher fidelity simulation only where justified; do not claim DFT, real material prediction, or research-grade results from simplified models.
 
 ## Progress 2026-11-28
-- [x] Beginner journey MVP source implementation: 11-level map, home Start/Continue, seven interactive starter lessons (levels 0–1), local state and related-lab links. Code/data checks passed; real browser and learner validation pending. Levels 2–10 remain planned, not completed.
+- [x] Beginner journey MVP source implementation: 11-level map, home Start/Continue, seven interactive starter lessons (levels 0–1), local state and related-lab links. Code/data checks passed; real browser and learner validation pending. At this historical milestone only Levels 0–1 existed; current coverage is shown below.
 
 - [x] Level 2 atom foundations (parts, charge, elements); Level 3 molecular foundations (formulas, bonding, ions, shape); Level 1 logarithmic scale explorer. Existing lab engines untouched; source/data checks only.
 
@@ -123,14 +123,38 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 
 ### B2/B3 follow-up (0.2146)
 - [x] 44 localized glossary entries; explicit record-measurement action and fixed 0.5 s sample time for dynamic physics comparisons.
-- [ ] Full diagram coverage, missing prerequisite bridge lessons, independent browser verification and assessment of measured conclusions remain open.
+- [x] Full schematic diagram coverage completed in 0.2147.
+- [ ] Missing prerequisite bridge lessons, independent browser verification and measured conclusions remain open.
 
 ### Quality target 9/10 — first implementation (0.2147)
 - [x] 44 lesson-specific schematic SVG illustrations, 9 macro/micro/symbolic chemistry explanations, invalid measurement capture disabled and fixed-variable changes invalidate pending data. 
 - [ ] Further quality gate: independent physics/chemistry review of figures, worked examples and student testing; add bridge lessons (vectors, acceleration, work, cycle, probability); quantitative observation conclusions, matching/ordering/adaptive review; all C–G lab redesigns and browser regressions. No verified 9/10 rating yet.
 
+## Chemistry teacher recovery audit (Beta 0.2147 → 0.2148)
+Source-review score estimate 7.25/10 (L0 7.5, L1 7, L2 7.5, L3 7, L4 6, L5 7.5, L6 8, L7 7.5). Not a learner or independent teacher rating.
+### CHEM-1 — correctness (P0)
+- [x] Animated atom-conserving reaction rearrangement with bonds fading and forming (schematic, not kinetics).
+- [x] Distinct 1:1 ion ratio and lattice views.
+- [x] Solvent water symbols in sugar dissolution; separate ionic hydration still pending.
+- [x] Dilution particle bounds, pH marker alignment and labeled ticks, contextual reaction buttons, selectable length/mass/volume units.
+- [ ] Real browser verification and precise measurement target/evidence consistency across all activities.
+### CHEM-2 — matter and mixtures
+- [ ] Pure substances, homogeneous/heterogeneous mixtures, filtration, distillation, crystallization; macro/micro/symbolic views.
+### CHEM-3 — atomic structure and bonding
+- [ ] Isotopes, valence electrons, Lewis structures, metallic bonding, electronegativity, molecular polarity, hydrogen bonds, dipole interactions and London dispersion. Reuse existing periodic table and molecule builder.
+### CHEM-4 — reaction science
+- [ ] Equation balancing, redox, energy profiles, activation energy, catalysis and rates; temperature/concentration effects; distinguish thermodynamics and kinetics.
+### CHEM-5 — solutions and acid/base
+- [ ] Sugar vs salt hydration, saturation and material-specific solubility; acid/base proton transfer, neutralization and dilution. Reuse existing acid-base lab.
+### CHEM-6 — chemical calculation
+- [ ] Logarithms before quantitative pH, molar mass, limiting reagents and stoichiometry, visual worked examples and meaningful assessments.
+### CHEM-7 — chemistry and light
+- [ ] Absorption/emission spectra, wavelength-dependent optical properties, connect existing flame test.
+### CHEM-8 — quality gate
+- [ ] Browser, mobile, independent teacher and student tests; no verified 9/10 before evidence.
+
 ## Next implementation milestone
-P0: finish B2/B3/B4 remaining teaching and measurement tasks; browser regression gate remains outstanding. Defer Level 8.
+P0: CHEM-1 browser validation, remaining B2/B3/B4 and physics bridge work; proceed CHEM-2–7 in batches; Level 8 deferred.
 
 ## Constraints
 Keep the static GitHub Pages experience and existing features; preserve Apache-2.0 compatibility and audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.
