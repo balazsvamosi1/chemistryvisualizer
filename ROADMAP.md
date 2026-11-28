@@ -125,6 +125,10 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 - [x] 44 localized glossary entries; explicit record-measurement action and fixed 0.5 s sample time for dynamic physics comparisons.
 - [ ] Full diagram coverage, missing prerequisite bridge lessons, independent browser verification and assessment of measured conclusions remain open.
 
+### Quality target 9/10 — first implementation (0.2147)
+- [x] 44 lesson-specific schematic SVG illustrations, 9 macro/micro/symbolic chemistry explanations, invalid measurement capture disabled and fixed-variable changes invalidate pending data. 
+- [ ] Further quality gate: independent physics/chemistry review of figures, worked examples and student testing; add bridge lessons (vectors, acceleration, work, cycle, probability); quantitative observation conclusions, matching/ordering/adaptive review; all C–G lab redesigns and browser regressions. No verified 9/10 rating yet.
+
 ## Next implementation milestone
 P0: finish B2/B3/B4 remaining teaching and measurement tasks; browser regression gate remains outstanding. Defer Level 8.
 
