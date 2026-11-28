@@ -167,8 +167,26 @@ Source-review score estimate 7.25/10 (L0 7.5, L1 7, L2 7.5, L3 7, L4 6, L5 7.5, 
 - [x] 364 direct numerical conservation checks across parameter grids; model-specific limits documented. Solubility table is rounded illustrative textbook data; independent reference provenance still required.
 - [ ] Real laboratory validation, broader reaction orders, detailed hydration dynamics, existing lab integration, adaptive assessment, spectroscopy (CHEM-7), and browser/learner testing remain open.
 
+## Chemistry re-audit (0.2151)
+Source-review estimate 8.25/10 versus 7.25/10 at 0.2147; not independent teacher/learner validation.
+### CHEM-8A — scientific corrections (P0)
+- [x] Neutral monovalent metal schematic, donor/acceptor water orientation, paired salt ions, energy-axis bounds, liter-specific measurement.
+- [ ] Browser verification and source provenance for solubility values.
+### CHEM-8B — active bonding
+- [ ] Independent Lewis builder, electron budget, duet/octet, formal charges, electronegativity comparison and electron-density illustration. Integrate existing molecule builder where possible.
+### CHEM-8C — separation apparatus
+- [ ] Filter, funnel, condenser, distillation and cooling/crystallization linked to solubility.
+### CHEM-8D — acid/base
+- [ ] Strong/weak acids, dissociation, indicators and titration curves.
+### CHEM-8E — workshop pedagogy (P0)
+- [ ] Measurement capture, independent assessments and separate evidence for all 19 workshops.
+### CHEM-7 — spectroscopy
+- [ ] Absorption, emission, energy transitions, wavelength-dependent material properties and flame-lab links.
+### CHEM-9 — final gate
+- [ ] Browser/mobile tests, independent teacher and learner review; no verified 9/10 yet.
+
 ## Next implementation milestone
-P0: CHEM-1 browser validation, remaining B2/B3/B4 and physics bridge work; proceed CHEM-2–7 in batches; Level 8 deferred.
+P0: CHEM-8A browser validation, CHEM-8B active bonding and CHEM-8E assessment, followed by CHEM-8C/D and CHEM-7; retain physics bridge backlog. Level 8 deferred.
 
 ## Constraints
 Keep the static GitHub Pages experience and existing features; preserve Apache-2.0 compatibility and audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.
