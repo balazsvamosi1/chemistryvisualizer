@@ -157,6 +157,11 @@ Source-review score estimate 7.25/10 (L0 7.5, L1 7, L2 7.5, L3 7, L4 6, L5 7.5, 
 - [x] Nine existing lessons receive interactive supplements: mixture categories; hydrogen isotopes; two equal bond dipole vectors; equation balancing; illustrative reaction enthalpy/catalyst; approximate sucrose/NaCl saturation; ideal strong-acid/base neutralization; pH logarithms. Numerical model spot checks passed. Supplements are not new standalone guided lessons.
 - [ ] Finish separation simulations, valence/Lewis/metallic bonding and intermolecular forces with dedicated visuals, reaction rates, redox, ionic hydration and variable-temperature solubility, stoichiometry/limiting reagents, spectroscopy and all browser/learner validation.
 
+### CHEM-2/3 follow-up (0.2150)
+- [x] Five guided-lesson supplements: ideal filtration/distillation/crystallization component accounting; Lewis dots for eight main-group elements with Pauling electronegativity; seven Lewis molecule structures with electron-pair accounting; hydrogen bonding/dipole/London interaction diagrams; metallic vs ionic lattice.
+- [x] Source checks: seven valence-electron balances and 33 separation configurations preserve both components. HU/DE/EN labels; optional expandable panels. 
+- [ ] Real process apparatus, temperature-dependent separation and interactions, valence-shell/orbital fidelity, integration with full periodic table/molecule builder, browser and learner testing remain open. CHEM-4–7 follow-up remains open.
+
 ## Next implementation milestone
 P0: CHEM-1 browser validation, remaining B2/B3/B4 and physics bridge work; proceed CHEM-2–7 in batches; Level 8 deferred.
 
