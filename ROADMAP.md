@@ -64,8 +64,10 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 
 - [x] Level 6 physics foundations: eight guided lessons and an independent reusable lab for motion, net force, sliding friction, energy, springs, thermal motion, Coulomb force and potential. Numerical checks passed; browser validation pending.
 
+- [x] Level 7 waves and light: ten guided lessons and reusable independent lab covering mechanical waves, coupled wave parameters, phase, standing waves, sound, refraction, electromagnetic spectrum/photon energy, additive/subtractive color, optical energy balance and classical double-slit diffraction. Numerical checks passed; browser validation pending.
+
 ## Next implementation milestone
-P0: validate levels 0–6 in Chromium/mobile, then Level 7 waves and light (wave speed, frequency, phase, interference, standing waves, spectrum).
+P0: validate levels 0–7 in Chromium/mobile; then Level 8 classical-to-quantum bridge: photoelectric effect, discrete energy levels, probability and single-photon interference. Extend wavelength-dependent material reflection/absorption and spectral mixing with reference data; preserve existing labs.
 
 ## Constraints
 Keep the static GitHub Pages experience and existing features; preserve Apache-2.0 compatibility and audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.

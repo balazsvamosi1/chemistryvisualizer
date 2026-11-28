@@ -2,13 +2,13 @@
 (function(){
 'use strict';
 if(typeof document==='undefined')return;
-const panels={homeTab:'homeSection',journeyTab:'journeySection',periodTab:'periodSection',moleculeTab:'moleculeSection',reactionTab:'reactionSection',huntTab:'huntSection',materialsTab:'materialsSection',densityTab:'densitySection',bunsenTab:'bunsenSection',stoichTab:'stoichSection',acidBaseTab:'acidBaseSection',physicsTab:'physicsSection',foundationPhysicsTab:'foundationPhysicsSection',specTab:'specSection',quantumMaterialsTab:'quantumMaterialsSection',curriculumTab:'curriculumSection',miniGamesTab:'miniGamesSection',gameTab:'gameSection',mazeTab:'mazeSection'};
+const panels={homeTab:'homeSection',journeyTab:'journeySection',periodTab:'periodSection',moleculeTab:'moleculeSection',reactionTab:'reactionSection',huntTab:'huntSection',materialsTab:'materialsSection',densityTab:'densitySection',bunsenTab:'bunsenSection',stoichTab:'stoichSection',acidBaseTab:'acidBaseSection',physicsTab:'physicsSection',foundationPhysicsTab:'foundationPhysicsSection',waveLightTab:'waveLightSection',specTab:'specSection',quantumMaterialsTab:'quantumMaterialsSection',curriculumTab:'curriculumSection',miniGamesTab:'miniGamesSection',gameTab:'gameSection',mazeTab:'mazeSection'};
 const $=id=>document.getElementById(id),tabs=Object.keys(panels).filter(id=>$(id)&&$(id).getAttribute('style')!=='display:none!important');
 let selected='homeTab';
 let visibleGroup='explore';
 const groupDefinitions=[
  {key:'explore',items:['periodTab','moleculeTab','materialsTab','densityTab','homeTab']},
- {key:'experiment',items:['bunsenTab','stoichTab','acidBaseTab','foundationPhysicsTab','physicsTab']},
+ {key:'experiment',items:['bunsenTab','stoichTab','acidBaseTab','foundationPhysicsTab','waveLightTab','physicsTab']},
  {key:'learn',items:['journeyTab','curriculumTab','miniGamesTab','gameTab','mazeTab']},
  {key:'advanced',items:['specTab','quantumMaterialsTab']}
 ];
