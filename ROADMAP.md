@@ -185,6 +185,11 @@ Source-review estimate 8.25/10 versus 7.25/10 at 0.2147; not independent teacher
 ### CHEM-9 — final gate
 - [ ] Browser/mobile tests, independent teacher and learner review; no verified 9/10 yet.
 
+### Navigation recovery (0.2153)
+- [x] Explicit route registry covering all 44 existing lessons; density/phase scenarios, atom and molecule presets, reaction selection, stoichiometry mode and physics/wave experiment selection. Topics without a matching standalone lab use their own free experiment instead of an unrelated tab.
+- [x] Return-to-lesson control, current stage retained, captured partial guided measurements restored in the same session; free experiments do not affect assessment. Planned levels 8–10 link to relevant previews, not completed lessons.
+- [ ] Browser/mobile end-to-end checks of all routes and language changes; persistent partial draft storage across reload not implemented.
+
 ## Next implementation milestone
 P0: CHEM-8A browser validation, CHEM-8B active bonding and CHEM-8E assessment, followed by CHEM-8C/D and CHEM-7; retain physics bridge backlog. Level 8 deferred.
 
