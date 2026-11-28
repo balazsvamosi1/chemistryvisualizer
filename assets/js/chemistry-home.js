@@ -30,7 +30,7 @@ const make=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==unde
 function openTab(id){const dest=$(id);if(!dest)return;dest.click();window.ChemistryNavigation?.activate(id);}
 function render(){
  const lang=locale(),i=['hu','de','en'].indexOf(lang),s=t[lang];tab.textContent=s.tab;host.replaceChildren();
- const hero=make('div',undefined,'home-hero');hero.append(make('p',s.eyebrow,'home-kicker'),make('h2',s.title),make('p',s.intro,'home-intro'));host.append(hero);
+ const hero=make('div',undefined,'home-hero');hero.append(make('p',s.eyebrow,'home-kicker'),make('h2',s.title),make('p',s.intro,'home-intro'));host.append(hero);const journey=make('section',undefined,'home-hero');journey.append(make('h3',['Tanulj nulláról!','Lerne von Anfang an!','Learn from scratch!'][i]),make('p',['Hétköznapi felfedezésektől a kvantumvilágig, lépésről lépésre.','Vom Alltag zur Quantenwelt, Schritt für Schritt.','From everyday discoveries to the quantum world, step by step.'][i]));const start=make('button',['Indítás / folytatás','Start / Fortsetzen','Start / Continue'][i],'home-open');start.type='button';start.onclick=()=>window.ChemistryJourney?.start();const map=make('button',['11 tudásszint','11 Lernstufen','11 learning levels'][i],'home-open');map.type='button';map.onclick=()=>window.ChemistryJourney?.map();journey.append(start,map);host.append(journey);
  const how=make('section',undefined,'home-how');how.append(make('h3',s.how));const ol=make('ol');s.steps.forEach(x=>ol.append(make('li',x)));how.append(ol);host.append(how,make('h3',s.features,'home-features-title'));
  for(let group=0;group<4;group++){
   const section=make('section',undefined,'home-group');section.append(make('h4',s.groups[group]));

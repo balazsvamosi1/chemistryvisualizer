@@ -55,8 +55,11 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 - [ ] More general inverse material design; explicit identifiability, data provenance and model limitations.
 - [ ] Higher fidelity simulation only where justified; do not claim DFT, real material prediction, or research-grade results from simplified models.
 
+## Progress 2026-11-28
+- [x] Beginner journey MVP source implementation: 11-level map, home Start/Continue, seven interactive starter lessons (levels 0–1), local state and related-lab links. Code/data checks passed; real browser and learner validation pending. Levels 2–10 remain planned, not completed.
+
 ## Next implementation milestone
-P0 beginner pathway MVP: a new Start/Continue entry on the existing home, a level map, local progress, and the first playable Level 0–1 discovery lessons using existing density/material engines. Acceptance: a new learner can start without choosing a specialist lab, finish a prediction/experiment/explanation sequence, resume after reload, and freely open all original labs. HU/DE/EN, phone layout and no new runtime dependencies. Add regression tests before expanding levels.
+P0: validate the starter journey in Chromium and mobile, fix navigation/animation regressions, then add Level 2–3 atom and molecule foundations plus the scale explorer. Preserve local progress and free exploration.
 
 ## Constraints
 Keep the static GitHub Pages experience and existing features; preserve Apache-2.0 compatibility and audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.
