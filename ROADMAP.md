@@ -66,8 +66,57 @@ Updated 2026-11-28. Development target: a child with no prior knowledge can prog
 
 - [x] Level 7 waves and light: ten guided lessons and reusable independent lab covering mechanical waves, coupled wave parameters, phase, standing waves, sound, refraction, electromagnetic spectrum/photon energy, additive/subtractive color, optical energy balance and classical double-slit diffraction. Numerical checks passed; browser validation pending.
 
+## Teaching and UX recovery program — audit of levels 0–7 (2026-11-28)
+**Release gate:** pause Level 8 expansion until the P0 corrections and educational scaffold are implemented and browser smoke tests pass. Preserve every existing independent periodic table, molecule builder, game and laboratory. Improve the journey layer and shared lab adapters; no wholesale rewrite. Keep beta 0.2 versioning, main branch, and HU/DE/EN. Scores are heuristic source-review estimates, not learner testing (physical/UX: L0 7/5, L1 6/5, L2 7/5, L3 7/5, L4 6/4, L5 7/4, L6 8/6, L7 8/6).
+
+### Batch A — correctness and functionality (P0)
+- [ ] Make tasks require actual changed parameters and comparison evidence, not a single arbitrary click. Distinguish observed/self-reported tasks from verified measurements; randomize or balance assessment positions, avoid rewarding guessing.
+- [ ] Repair animation lifecycle and navigation/deep links, visible controls, reload/resume and hidden-panel behavior. Test all 44 activities and independent labs in real desktop and mobile browsers, language changes, keyboard and touch, and verify deployment.
+- [ ] Correct water bond geometry, representative isotope, liquid particle exchange, graph axes/ticks and units, optical zero-intensity rays, spectrum return controls, pH indicator depiction and mass/volume illustrations. Review numerical and visual consistency, not just equations.
+- [ ] Audit all slider help, displayed values, dependencies, valid ranges and defaults; explain independent vs dependent variables. Make controls and animations accessible, no forced sound or motion.
+
+- [x] Batch A initial source fixes: representative lithium isotope, water geometry, bounded schematic liquid motion, fixed non-time graph labels, spectrum return, zero optical channels, pH categories, graph ticks and assessment position variation. Browser verification and remaining assessment/task fixes pending.
+
+### Batch B — educational framework (P0)
+- [ ] Ten-step lesson content: everyday curiosity; visual explanation; plain-language terms; explicit guided task; measured comparison; detailed theory; formula with worked example; varied practice; transfer to a new context; reliable further reading.
+- [ ] Three levels of explanation (beginner / school / advanced); progressive hints, glossary and prerequisite links, no hard locks; simple initial view with optional advanced controls. Start from observation, then formalism. Integrate existing Academy and Quest progress without deleting existing records.
+- [ ] Visual explanatory panels (annotated diagrams, comparison cards, real-world examples), separate from the experimental canvas. One primary action, progress stepper, mobile responsiveness and reduced motion.
+- [ ] Assessment beyond binary recognition: numerical, matching, ordering, prediction/observation and transfer; use alternative questions and meaningful feedback. Learner tests and independent teacher review required before any claim of mastery.
+
+### Batch C — Levels 0–1 (P1)
+- [ ] Discovery table: draggable objects, water tank, balance and graduated cylinder; compare material properties (magnetism, conduction, elasticity). Reuse existing material/density data.
+- [ ] Particle lab: continuous heating/cooling; particle interaction, liquid rearrangement, two-chamber diffusion, pressure/volume; macro/micro side by side. Reuse MD where physically valid, label simplified models.
+- [ ] Continuous visual size zoom, adjacent objects at common scale, units and scale bar.
+
+### Batch D — Levels 2–3 (P1)
+- [ ] Drag/add/remove protons, neutrons and electrons, show Z/A/charge and isotopes; open correct element in existing periodic table. Explain electron cloud versus schematic shells.
+- [ ] Guided tasks with existing molecule builder, formula and geometry checks, water vs CO₂; electronegativity, polarity, bond energy, hydrogen bonding and crystal/molecule distinction.
+
+### Batch E — Levels 4–5 (P1)
+- [ ] Animated atom-conserving reaction rearrangement, bonds breaking/forming, activation energy, exo/endothermic reactions, rates; equation balancing linked to existing reaction tools.
+- [ ] Visual math: linked quantities, fixed-axis graphs with units, tables, worked examples, measurement error, ratio/unit conversion, molar amounts and dilution; logarithms before quantitative pH.
+
+### Batch F — Level 6 (P1)
+- [ ] Energy skate track, direct manipulation of objects and force vectors, tug-of-war/net force, spring and pendulum, two-dimensional charge field and potential map with movable probe. Keep current idealized analytic experiments available; distinguish calculated from schematic motion.
+
+### Batch G — Level 7 (P1)
+- [ ] 2D wave tank with movable sources, obstacles and slits; reflection, interference, diffraction and resonance.
+- [ ] Prism/rainbow, lens/mirror rays, polarization, 3D E/B field illustration. Photon energy vs photon count/intensity, spectral mixing, colored object illumination, wavelength-dependent reflection/absorption/transmission/emission with reference data, full double-slit apparatus.
+- [ ] Ensure every zero-energy channel is invisible and all passive energy balances close; no false colors for invisible light without explicit labeling.
+
+### Batch H — re-audit and release gate
+- [ ] Reassess scientific accuracy, learning progression, visual clarity, all interactive controls, browser and student/teacher feedback. Prioritize demonstrated improvements over arbitrary 9/10 scores. Only then move to Level 8.
+
+### Design references (inspiration, not copied assets or code)
+- PhET: https://phet.colorado.edu/en/simulations/browse — direct manipulation, implicit scaffolding, progressive controls; atom, density, energy skate, wave interference, color vision.
+- Molecular Workbench: https://mw.concord.org/nextgen/ — macro/micro views, molecular motion and structured activities.
+- Scale of the Universe: https://universe.allscales.space/en/ — continuous visual zoom and scale comparisons.
+- Falstad Ripple Tank: https://www.falstad.com/ripple/ — 2D wave-field visualization.
+- The Physics Classroom: https://www.physicsclassroom.com/ — diagrams, guided measurement and concept checks.
+- OpenStax: https://openstax.org/subjects/science and NASA: https://science.nasa.gov/ems/ — scientific background; verify links and source-specific licensing before reuse.
+
 ## Next implementation milestone
-P0: validate levels 0–7 in Chromium/mobile; then Level 8 classical-to-quantum bridge: photoelectric effect, discrete energy levels, probability and single-photon interference. Extend wavelength-dependent material reflection/absorption and spectral mixing with reference data; preserve existing labs.
+P0: complete Batch A, then Batch B; defer Level 8 until the recovery release gate. Existing scientific backlog above remains intact.
 
 ## Constraints
 Keep the static GitHub Pages experience and existing features; preserve Apache-2.0 compatibility and audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.

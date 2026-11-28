@@ -1,4 +1,4 @@
-# 3D Chemistry Lab — Beta 0.2141
+# 3D Chemistry Lab — Beta 0.2142
 
 **Development roadmap:** [ROADMAP.md](ROADMAP.md) — consolidated beginner-to-quantum learning pathway, existing scientific backlog and test priorities.
 
@@ -106,7 +106,7 @@ A modular browser-based chemistry laboratory and ten-level Chemistry Quest educa
 ## Version numbering
 
 - **First release:** `0.01`.
-- **Current release:** `0.2141`. Future Chemistry Lab public versions will remain below `1.0`.
+- **Current release:** `0.2142`. Future Chemistry Lab public versions will remain below `1.0`.
 - **Historical convention:** old `A.B.C` release labels become `0.ABBC`, where A is one digit, B is zero-padded to two digits, and C is one digit. Examples: `1.9.7 → 0.1097`, `2.9.8 → 0.2098`, `2.10.0 → 0.2100`, `2.10.2 → 0.2102`. If C was omitted, use zero: `1.5 → 0.1050`. The original `0.01` is preserved unchanged.
 - **Next version:** `0.2118`; after `0.2109`, continue with `0.2110`. Each final patch digit runs from 0 to 9, ensuring an ordered sequence.
 - Older technical asset cache keys (such as `?v=2.1.7`) and third-party dependency/API versions are **not** changed: they are not release labels.
