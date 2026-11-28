@@ -14,5 +14,16 @@ let R=abs2(rr),T=abs2(tt);if(thickness===0){R=0;T=1;}return {n,k,R,T,A:Math.max(
 }
 function bcs(T,Tc){const d0=1.764*8.617333262e-5*Tc;return T>=Tc?0:T<=0?d0:d0*Math.tanh(1.74*Math.sqrt(Tc/T-1));}
 function inverse(target,Lmin,Lmax,mMin,mMax,bulk){let best=null;for(let i=0;i<=100;i++){const L=Lmin+(Lmax-Lmin)*i/100;for(let j=0;j<=100;j++){const m=mMin+(mMax-mMin)*j/100,E=bulk+2*dotEnergy(1,1,1,L,m),lambda=1239.841984/E,error=Math.abs(lambda-target);if(!best||error<best.error)best={L,m,E,lambda,error};}}return best;}
-global.QMMicroModels={bands,dotEnergy,spinSweep,spinStats,optical,bcs,inverse};
+// Stationary scattering state, normalized to unit incident amplitude.
+function barrierWave(E,V,a,m,x){
+const k=Math.sqrt(E*m/3.80998212),delta=V-E,q=Math.sqrt(Math.abs(delta)*m/3.80998212);
+const C=l=>delta>0?Math.cosh(q*l):Math.cos(q*l),S=l=>q<1e-10?l:(delta>0?Math.sinh(q*l):Math.sin(q*l))/q;
+const ca=C(a),sa=S(a),dr=2*ca,di=(q*q*(delta>0?1:-1)/k-k)*sa,den=dr*dr+di*di,tr=2*dr/den,ti=-2*di/den;
+const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+let w;if(x>=a)w=mul([tr,ti],[Math.cos(k*(x-a)),Math.sin(k*(x-a))]);else if(x>=0){const l=a-x;w=mul([tr,ti],[C(l),-k*S(l)]);}else {const psi0=mul([tr,ti],[ca,-k*sa]),r=[psi0[0]-1,psi0[1]],inc=[Math.cos(k*x),Math.sin(k*x)],ref=mul(r,[Math.cos(k*x),-Math.sin(k*x)]);w=[inc[0]+ref[0],inc[1]+ref[1]];}
+return {re:w[0],im:w[1],density:w[0]**2+w[1]**2,T:tr*tr+ti*ti};
+}
+function fermi(E,mu,T){if(T<=0)return E<mu?1:E>mu?0:.5;const x=(E-mu)/(8.617333262e-5*T);return x>700?0:x< -700?1:1/(1+Math.exp(x));}
+function dotDensity(x,y,z,nx,ny,nz,L){if([x,y,z].some(v=>v<0||v>L))return 0;return 8/L**3*(Math.sin(nx*Math.PI*x/L)*Math.sin(ny*Math.PI*y/L)*Math.sin(nz*Math.PI*z/L))**2;}
+global.QMMicroModels={barrierWave,fermi,dotDensity,bands,dotEnergy,spinSweep,spinStats,optical,bcs,inverse};
 })(typeof globalThis!=='undefined'?globalThis:window);
