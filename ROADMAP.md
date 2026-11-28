@@ -1,6 +1,59 @@
 # Chemistry Lab — consolidated roadmap
 Updated 2026-11-28. Development target: a child with no prior knowledge can progress from everyday matter to introductory quantum mechanics and materials science. Existing labs remain accessible; guided learning is an additional layer. Priority P0 = blockers/foundations, P1 = important, P2 = later, P3 = research extensions. Completed work belongs in the README release history; proposed work is not complete until tested.
 
+## CURRENT HANDOFF — read this first (2026-11-28)
+**Repository:** balazsvamosi1/chemistryvisualizer · branch main · application Beta 0.2153 · last application commit `97239b3eeaea8432e0ff76979acdc47f47ea716b`. Live URL: https://balazsvamosi1.github.io/chemistryvisualizer/
+This section supersedes older status wording below; the older sections retain historical decisions and backlog. This handoff is documentation only, not a new application release.
+
+### Owner's requirements
+- Work directly on main, using the current head and atomic commits; never overwrite concurrent changes. Increment visible Beta 0.2xxx version, README and cache query strings for changed scripts on application releases.
+- Preserve the periodic table (all views), molecule builders, material library, existing independent labs, Academy, Quest, mini-games, maze and quantum tools. Improve and integrate; do not rebuild the application or introduce mandatory accounts/backend.
+- HU/DE/EN throughout. Beginner-first, accessible on Android/mobile, intuitive and visual; progress from no prior knowledge through classical physics to quantum mechanics/materials. Goal is at least 9/10 educational and scientific quality, not an invented rating.
+- Update this roadmap after each batch. Mark only actually implemented features complete and distinguish source/numerical checks, browser tests, deployment, and independent learner/teacher evaluation. User expects execution, not just proposals.
+
+### Actual coverage at 0.2153
+| Area | Status |
+|---|---|
+| Levels 0–7 | 44 guided lessons, four-stage journey, 44 schematic SVGs, 44 glossary entries, 44 transfer questions; ten numerical questions; prerequisite links and depth selector. |
+| Levels 8–10 | Planned only; preview links to existing labs. No guided lessons yet. |
+| A1/A2/B1 | Initial correctness and interaction improvements implemented; further UI/assessment work open. |
+| B2/B3/B4 | Diagrams and glossary present; target-specific measurements, capture button and observation tables present; matching/ordering, adaptive review, measurement conclusions and bridge lessons incomplete. |
+| CHEM-1–6 | 19 optional chemistry workshop supplements in existing lessons. Mixtures, isotope and dipole exploration, equation balancing, reaction energy, neutralization and pH, separation accounting, valence/Lewis diagrams, intermolecular/metallic interactions, redox, kinetics, hydration, solubility and limiting reactants. Not 19 independently assessed lessons. |
+| CHEM-8A | Five source corrections at 0.2152: metal neutrality, hydrogen-bond geometry, salt ion pairs, reaction-energy graph range, liter-specific measurements. |
+| Navigation | 44 explicit routes and return-to-lesson implementation at 0.2153; same-session partial captured measurements preserved; 44 static route checks passed. Browser behavior not yet verified. |
+| CHEM-8B | Active Lewis builder NOT committed. Previous implementation attempts failed reference validation. |
+| CHEM-7/8C/8D/8E/9 | Pending, see detailed sections below. |
+
+### Immediate next work (in order)
+1. **NAV-QA / P0:** latest user reported mismatched laboratory links (moving particles went to density comparison). 0.2153 implements central route registry. Test all 44 actual clicks, concrete submode/preset, correct visual content and return, in browser desktop/mobile and all three languages. Particularly verify particles opens animated phase view (water/oxygen), ice water/ethanol, floating wood/iron, reaction water/carbon inside molecule tab, specific atom detail, H2O/O2 presets, stoichiometry solution mode, physics/wave selectors and local free-mode diffusion/scale/math. Test switching languages while a lab is open; the independent physics/wave render functions replace section children, so a return bar inserted inside those sections may be removed on re-render (risk identified from source, not browser-confirmed). Check return from stage 1 with one captured sample, stage 2, stage 3 including partially answered questions, and direct journey tab navigation. Current captured draft map is in memory only; persist safely across reload if desired. Do not claim preservation of unfinished quiz interaction or slider position without testing.
+2. **B3/P0:** compare each tracker recipe to actual control min/max/step/defaults and callback payload, not only number of routes. Prove every target is reachable and recorded under consistent conditions; check animation timing and actual result quantities, stale pending sample invalidation, especially units, diffusion, density, phase and wave/physics. Preserve legacy progress. Add browser smoke tests (CI opt-in until approved).
+3. **CHEM-8B:** finish active Lewis builder. Known precise reference-data bug in `journey-chemistry-bridge.js`: NH3 has 4 atoms but pairs=[1,0,0] (needs [1,0,0,0]); CH4 has 5 atoms but pairs=[0,0,0,0] (needs [0,0,0,0,0]). Previous two attempts aborted before commit because validation returned null. Fix BOTH, add array-length and shell/charge checks for all 7 references, then implement independently adjustable bond orders and lone pairs, electron budget, duet/octet/formal charge feedback. No existing builder removal. Follow with electronegativity comparison and qualitative density illustration.
+4. **CHEM-8E/P0:** integrate the 19 existing workshop exercises into measured evidence, independent conclusion/transfer assessment and progress, rather than adding more passive demos. Include progressive hints, matching/ordering and adaptive review.
+5. **CHEM-8C/8D:** actual separation apparatus (filter/funnel, condenser, cooling crystal growth linked to equilibrium solubility); weak/strong acids, dissociation, indicators, titration curves; reuse full acid-base lab. Verify solubility values with traceable sources and scientific units.
+6. **CHEM-7:** absorption/emission spectra, discrete transitions, wavelength-dependent optical response, flame-lab connection. Do not conflate classical interference with single-photon detection.
+7. Complete physics prerequisites (vectors, acceleration, work, period/oscillation, probability), C–G physical lab improvements and CHEM-9/H independent review. Level 8 expansion remains gated on P0 and browser smoke tests.
+
+### Source map for continuation
+All JS paths below are under `assets/js/`. Read current files before editing.
+- `chemistry-journey-model.js`: 44 lesson definitions and state restore (`chemistryJourneyV1`: current, stage, completed, predictions, attempts, observations). Do not break saved records. Route registry loads first.
+- `journey-lab-routes.js`: explicit per-lesson destination, parameters and preview routes. Local routes stay in journey; update here instead of adding scattered tab exceptions.
+- `chemistry-journey.js`: stage rendering, `activity(l,container,mark)`, `openRoute`, `renderLocal`, `returnToLesson`, `clearReturn`, in-memory drafts, record/capture, animation lifecycle. `chemistry-navigation.js` controls actual visible panels and tab groups. Reaction section is shown with molecule tab (hidden reactionTab must not be used as ordinary destination).
+- `journey-experiment.js`: task-specific target values, fixed-variable context and observed flag; `valid/record/ready/comparison`. `chemistry-journey-foundation-ui.js`, `chemistry-journey-math-ui.js` and inline mini-labs supply observations.
+- `journey-teaching-content.js`, `journey-b2-content.js`, `journey-teaching-ui.js`, `journey-diagrams.js`, `journey-glossary.js`, `journey-chemistry-representations.js`: localized theory, depth, diagrams, prerequisite/transfer and numerical checks, macro/micro/symbolic view.
+- `journey-chemistry-models.js` + `journey-chemistry-workshop.js` (9 supplements); `journey-chemistry-bridge.js` + `journey-chemistry-bridge-ui.js` (5); `journey-reaction-models.js` + `journey-reaction-ui.js` (5). These are mounted in explanation stage via teaching UI. Pure model tests in tests/.
+- `foundation-physics-engine.js` / `foundation-physics-ui.js`, `wave-light-engine.js` / `wave-light-ui.js`: standalone and embedded modes; public mount/select/ids. `density-lab.js` public configure; `phase-compare.js` public select(a,b,T); `app-core.js` legacy molecule presets and reactionSelect; `stoichiometry.js` stoichMode; `acid-base.js` existing full acid-base; `polaron.js`, `quantum-advanced-ui.js` quantum selector.
+- `index.html`: deferred script order, cache versions and two visible Beta labels. `README.md`: release history. `tests/`: pure model regression tests. No successful end-to-end browser run has been established in this development sequence.
+
+### Recent application commits
+- 0.2153: `97239b3eeaea8432e0ff76979acdc47f47ea716b` route registry and lesson return.
+- 0.2152: `5aeb06043537b99d68350e249b56271713a57233` audit corrections and roadmap.
+- 0.2151: `d190f9c683c6f92c28c1da9c8da6a4f6716b64ba` five reaction/solution workshops, 364 direct numerical checks.
+- 0.2150: `44c4d9f7592332e888f62e94cc7639190faac4f1` separation/valence/Lewis/interaction workshops.
+- 0.2149: `aa1f0b6e07c6a6f9f66898499aefe4b250488803` nine chemistry workshops.
+- 0.2148: `81770234d00c5ca4b14083ba41ceaafd6778d3e0` CHEM-1 fixes.
+- 0.2147: `1b7eb63d8e38c213867e2be60bb8d46104238d76` all 44 schematic diagrams and chemical representations.
+Latest chemistry source-review estimate was 8.25/10 (0.2151) versus 7.25/10 (0.2147); heuristic only, not independent teacher or learner results.
+
 ## P0 — Stability and guided learning
 - [ ] Real Chromium/Android regression tests: all lab navigation, canvases, animation start/pause/reset, language changes, keyboard/touch, slider updates, switch between Hard and Sandbox, GitHub Pages deployment. Keep CI opt-in until explicitly approved.
 - [ ] Audit animation speed, responsive layout, reduced motion, canvas accessibility and all current scientific links. Distinguish numerical tests from browser and student tests.
@@ -191,7 +244,7 @@ Source-review estimate 8.25/10 versus 7.25/10 at 0.2147; not independent teacher
 - [ ] Browser/mobile end-to-end checks of all routes and language changes; persistent partial draft storage across reload not implemented.
 
 ## Next implementation milestone
-P0: CHEM-8A browser validation, CHEM-8B active bonding and CHEM-8E assessment, followed by CHEM-8C/D and CHEM-7; retain physics bridge backlog. Level 8 deferred.
+P0: NAV-QA and B3 reachability/measurement validation first; then CHEM-8B and CHEM-8E, CHEM-8C/D, CHEM-7 and physics bridges. Follow CURRENT HANDOFF above; Level 8 deferred.
 
 ## Constraints
 Keep the static GitHub Pages experience and existing features; preserve Apache-2.0 compatibility and audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.
