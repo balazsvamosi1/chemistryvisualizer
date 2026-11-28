@@ -153,6 +153,10 @@ Source-review score estimate 7.25/10 (L0 7.5, L1 7, L2 7.5, L3 7, L4 6, L5 7.5, 
 ### CHEM-8 — quality gate
 - [ ] Browser, mobile, independent teacher and student tests; no verified 9/10 before evidence.
 
+### CHEM-2–6 starter workshops (0.2149)
+- [x] Nine existing lessons receive interactive supplements: mixture categories; hydrogen isotopes; two equal bond dipole vectors; equation balancing; illustrative reaction enthalpy/catalyst; approximate sucrose/NaCl saturation; ideal strong-acid/base neutralization; pH logarithms. Numerical model spot checks passed. Supplements are not new standalone guided lessons.
+- [ ] Finish separation simulations, valence/Lewis/metallic bonding and intermolecular forces with dedicated visuals, reaction rates, redox, ionic hydration and variable-temperature solubility, stoichiometry/limiting reagents, spectroscopy and all browser/learner validation.
+
 ## Next implementation milestone
 P0: CHEM-1 browser validation, remaining B2/B3/B4 and physics bridge work; proceed CHEM-2–7 in batches; Level 8 deferred.
 
