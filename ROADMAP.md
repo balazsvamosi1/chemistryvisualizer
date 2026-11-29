@@ -2,7 +2,7 @@
 Updated 2026-11-28. Development target: a child with no prior knowledge can progress from everyday matter to introductory quantum mechanics and materials science. Existing labs remain accessible; guided learning is an additional layer. Priority P0 = blockers/foundations, P1 = important, P2 = later, P3 = research extensions. Completed work belongs in the README release history; proposed work is not complete until tested.
 
 ## CURRENT HANDOFF — read this first (2026-11-28)
-**Repository:** balazsvamosi1/chemistryvisualizer · branch main · application Beta 0.2154 (Astrophysics starter; prior navigation baseline commit `97239b3eeaea8432e0ff76979acdc47f47ea716b`). Live URL: https://balazsvamosi1.github.io/chemistryvisualizer/
+**Repository:** balazsvamosi1/chemistryvisualizer · branch main · application Beta 0.2155 (3D Solar System; prior navigation baseline commit `97239b3eeaea8432e0ff76979acdc47f47ea716b`). Live URL: https://balazsvamosi1.github.io/chemistryvisualizer/
 This section supersedes older status wording below; the older sections retain historical decisions and backlog. This handoff is documentation only, not a new application release.
 
 ### Owner's requirements
@@ -28,7 +28,8 @@ This section supersedes older status wording below; the older sections retain hi
 - [x] Project license switched to PolyForm Strict 1.0.0 with the same additional permissions as Sci-Fi Universe Manager, effective from Beta 0.2154; earlier grants remain valid. Third-party rights preserved. Source notices in LICENSES/astrophysics.md.
 - [x] Advanced/Home Astrophysics Lab entry and initial four browser-only modes: gravity/potential, Lagrange points, Kepler orbits, N-body. Four upstream computational modules vendored without edits. No Python or backend needed by this lab. Numerical smoke checks, browser verification outstanding.
 - [ ] ASTRO-1 QA: real desktop/Android browser navigation, animation start/pause/reset, localization, plot scaling, vector and unit checks. Validate multi-body scenarios against reference trajectories and port upstream regression cases to Node.
-- [ ] ASTRO-2: 3D Solar System with static public reference data and optional locally bundled MIT Three.js/OrbitControls; audit dependencies and attribution; no private fictional data. Orbital inclination, moons, asteroids, comets, camera and time controls.
+- [x] ASTRO-2 initial implementation (0.2155): eight JPL approximate planetary orbits, six moons (non-Earth idealized), generated belt and comet, camera/date/time controls, procedural shaders, MIT Three.js/OrbitControls. Fixed initial play-button access. No backend/private catalogue.
+- [ ] ASTRO-2 QA: desktop/Android WebGL, navigation and camera/scale checks, accurate moon ephemerides and real small-body data. Browser verification pending.
 - [ ] ASTRO-3: stellar physics, temperature-color/luminosity and spectra, procedural surface shaders; actual blackbody/spectral calculations separated from illustrative rendering. Static star catalogue only after source licensing and attribution audit.
 - [ ] ASTRO-4: relativistic precession comparative experiment, planetary atmosphere/energy-balance models implemented in JavaScript (not Python), classroom-quality evidence and assessment.
 - [ ] Later guided Levels 11–13: celestial mechanics, stellar/planetary physics, relativity; do not mark complete. Existing L0–10 path unchanged.

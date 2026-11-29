@@ -1,6 +1,9 @@
-# 3D Chemistry Lab — Beta 0.2154
+# 3D Chemistry Lab — Beta 0.2155
 
 **Current license (0.2154 onward):** [PolyForm Strict 1.0.0 with additional permissions](LICENSE.md). Earlier Apache-2.0 grants and third-party licenses remain unaffected. Historical release notes below are not current license statements.
+
+## Beta 0.2155 — 3D Solar System
+- Eight approximate JPL planetary orbits, six moons (non-Earth moons idealized), generated asteroid belt and illustrative comet, date/time controls, camera focus and procedural surfaces. Local MIT Three.js and OrbitControls plus upstream surface shaders. Fixed initial undefined play button access. No Python or API. WebGL 2 required; browser verification pending.
 
 ## Beta 0.2154 — Astrophysics Lab (first browser-only release)
 - Advanced menu and Home entry; gravity field/potential, Lagrange points, Kepler orbits, N-body orbit integration with energy/angular momentum diagnostics. Pure browser JavaScript and Canvas; no backend, Python or external requests for these modes.
