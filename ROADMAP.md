@@ -2,7 +2,7 @@
 Updated 2026-11-28. Development target: a child with no prior knowledge can progress from everyday matter to introductory quantum mechanics and materials science. Existing labs remain accessible; guided learning is an additional layer. Priority P0 = blockers/foundations, P1 = important, P2 = later, P3 = research extensions. Completed work belongs in the README release history; proposed work is not complete until tested.
 
 ## CURRENT HANDOFF — read this first (2026-11-28)
-**Repository:** balazsvamosi1/chemistryvisualizer · branch main · application Beta 0.2155 (3D Solar System; prior navigation baseline commit `97239b3eeaea8432e0ff76979acdc47f47ea716b`). Live URL: https://balazsvamosi1.github.io/chemistryvisualizer/
+**Repository:** balazsvamosi1/chemistryvisualizer · branch main · application Beta 0.2156 (3D Solar System; prior navigation baseline commit `97239b3eeaea8432e0ff76979acdc47f47ea716b`). Live URL: https://balazsvamosi1.github.io/chemistryvisualizer/
 This section supersedes older status wording below; the older sections retain historical decisions and backlog. This handoff is documentation only, not a new application release.
 
 ### Owner's requirements
@@ -30,9 +30,12 @@ This section supersedes older status wording below; the older sections retain hi
 - [ ] ASTRO-1 QA: real desktop/Android browser navigation, animation start/pause/reset, localization, plot scaling, vector and unit checks. Validate multi-body scenarios against reference trajectories and port upstream regression cases to Node.
 - [x] ASTRO-2 initial implementation (0.2155): eight JPL approximate planetary orbits, six moons (non-Earth idealized), generated belt and comet, camera/date/time controls, procedural shaders, MIT Three.js/OrbitControls. Fixed initial play-button access. No backend/private catalogue.
 - [ ] ASTRO-2 QA: desktop/Android WebGL, navigation and camera/scale checks, accurate moon ephemerides and real small-body data. Browser verification pending.
-- [ ] ASTRO-3: stellar physics, temperature-color/luminosity and spectra, procedural surface shaders; actual blackbody/spectral calculations separated from illustrative rendering. Static star catalogue only after source licensing and attribution audit.
-- [ ] ASTRO-4: relativistic precession comparative experiment, planetary atmosphere/energy-balance models implemented in JavaScript (not Python), classroom-quality evidence and assessment.
-- [ ] Later guided Levels 11–13: celestial mechanics, stellar/planetary physics, relativity; do not mark complete. Existing L0–10 path unchanged.
+- [x] ASTRO-3 initial numerical models (0.2156): Planck spectrum, Wien peak, luminosity; no real absorption lines or catalogue. Procedural star surface remains in Solar mode.
+- [ ] ASTRO-3 remaining: stellar physics, temperature-color/luminosity and spectra, procedural surface shaders; actual blackbody/spectral calculations separated from illustrative rendering. Static star catalogue only after source licensing and attribution audit.
+- [x] ASTRO-4 initial models (0.2156): weak-field precession and airless equilibrium, with comparison plots.
+- [ ] ASTRO-4 remaining: relativistic precession comparative experiment, planetary atmosphere/energy-balance models implemented in JavaScript (not Python), classroom-quality evidence and assessment.
+- [x] Guided Level 11 initial five lessons (gravity, orbits, stellar physics, energy balance, relativity), displayed before Level 8; existing IDs and progress preserved. Two measurements and comprehension question per lesson.
+- [ ] Level 11 QA, transfer questions, diagrams and extended coverage; later Levels 12–13: celestial mechanics, stellar/planetary physics, relativity; do not mark complete. Existing L0–10 path unchanged.
 
 ### Immediate next work (in order)
 1. **NAV-QA / P0:** latest user reported mismatched laboratory links (moving particles went to density comparison). 0.2153 implements central route registry. Test all 44 actual clicks, concrete submode/preset, correct visual content and return, in browser desktop/mobile and all three languages. Particularly verify particles opens animated phase view (water/oxygen), ice water/ethanol, floating wood/iron, reaction water/carbon inside molecule tab, specific atom detail, H2O/O2 presets, stoichiometry solution mode, physics/wave selectors and local free-mode diffusion/scale/math. Test switching languages while a lab is open; the independent physics/wave render functions replace section children, so a return bar inserted inside those sections may be removed on re-render (risk identified from source, not browser-confirmed). Check return from stage 1 with one captured sample, stage 2, stage 3 including partially answered questions, and direct journey tab navigation. Current captured draft map is in memory only; persist safely across reload if desired. Do not claim preservation of unfinished quiz interaction or slider position without testing.
