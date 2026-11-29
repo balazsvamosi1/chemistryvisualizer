@@ -1,0 +1,27 @@
+# Level 8 astrophysics — source-based physics and chemistry teaching audit
+2026-11-29. Reviewed Beta 0.2156 (49 guided lessons, five astrophysics lessons), then renumbered in 0.2157. This is an AI source review from teacher perspectives, not independent teacher or student evaluation.
+
+## Findings
+Physics correctness 8/10; chemistry integration 3/10; prerequisites 6/10; teaching explanation 4/10; interaction 7/10; assessment 4/10; progression 4/10. Heuristic ratings only. Existing L0–7 cover matter/density, atoms/isotopes, chemical reactions, units/direct proportionality/graphs/powers of ten, F=ma, kinetic/potential energy, thermal motion, inverse-square Coulomb force, waves and photon energy, optical energy partition. These support introduction but not independent mastery of the advanced formulas.
+
+## Prerequisite bridge
+- L5: inverse and inverse-square proportionality, square/fourth powers and roots, scientific notation arithmetic.
+- L6: vector direction, acceleration even at constant speed, circular motion and gravitational potential, power (W), flux (W/m²), Kelvin and gas pressure.
+- L7: continuous vs line spectrum, thermal emission, absorption, distinction between photon energy and total power.
+- L8 opening: AU, light-year (distance, not time), solar/planetary scale, mass versus weight. Recommend earlier lessons without hard locks.
+
+## Lesson audit
+- Gravity: correct point-mass acceleration formula. Explain mass vs force, free fall and why orbiting is not absence of gravity. Add vector visualization, worked calculations and transfer.
+- Orbits: correct Kepler period, but diagram uses fixed size even when a changes; no motion, speed, perihelion/aphelion or variable eccentricity in guided activity. Add common-scale comparison, animation, Kepler laws and Solar System measurement.
+- Stars: correct wavelength-form Planck/Wien and Stefan–Boltzmann laws. Normalized curves hide absolute brightness; visible strip hue is schematic and not a calibrated spectrum. Explain power vs surface flux, Kelvin, radius, wavelength and color; add fixed-scale comparison, plasma, fusion versus combustion, stellar elements and absorption/emission lines qualitatively. Avoid implying blackbody peak is perceived color.
+- Climate: correct uniform-temperature airless equilibrium with Bond albedo, unit emissivity and factor four. Explain disk vs sphere area, reflection vs absorption, flux, infrared emission, greenhouse and why equilibrium is not necessarily surface temperature. Add gas composition and pressure.
+- Relativity: correct weak-field advance; diagram exaggerated, not actual integrator. Teach orbit closure, angular units, evidence and Newtonian limits first; provide Mercury comparison and distinguish perturbations from GR.
+
+## Missing instructional integration
+Existing five lessons bypass standard depth selector, glossary, transfer assessment, prerequisite links and diagrams in teaching UI. Each has two measurements and one binary comprehension question; correct guessing can complete a lesson. Default slider values require moving away and back before capture. Add initial measurement availability, explicit target and fixed conditions, worked examples, misconception-specific feedback, numerical and independent transfer questions. Existing free labs for 3D Solar System, Lagrange and N-body lack corresponding guided lessons. Provide age-appropriate basic explanation and optional formalism.
+
+## Suggested order
+1 scale and units; 2 gravity; 3 circular motion and orbits; 4 Solar System; 5 Lagrange/N-body; 6 stellar radiation; 7 stellar chemistry/plasma/fusion; 8 spectra and elements; 9 planetary atmospheres and energy balance; 10 relativity as optional advanced bridge. Quantum levels 9–11 remain planned. No new scientific modules implemented by the renumbering release.
+
+## Verification outstanding
+Desktop/Android real-browser navigation, capture, localization, scale/plot checks, numerical regression execution, independent teacher and learner feedback. Do not claim completion or 9/10 quality before evidence.

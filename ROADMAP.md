@@ -2,7 +2,7 @@
 Updated 2026-11-28. Development target: a child with no prior knowledge can progress from everyday matter to introductory quantum mechanics and materials science. Existing labs remain accessible; guided learning is an additional layer. Priority P0 = blockers/foundations, P1 = important, P2 = later, P3 = research extensions. Completed work belongs in the README release history; proposed work is not complete until tested.
 
 ## CURRENT HANDOFF — read this first (2026-11-28)
-**Repository:** balazsvamosi1/chemistryvisualizer · branch main · application Beta 0.2156 (3D Solar System; prior navigation baseline commit `97239b3eeaea8432e0ff76979acdc47f47ea716b`). Live URL: https://balazsvamosi1.github.io/chemistryvisualizer/
+**Repository:** balazsvamosi1/chemistryvisualizer · branch main · application Beta 0.2157 (3D Solar System; prior navigation baseline commit `97239b3eeaea8432e0ff76979acdc47f47ea716b`). Live URL: https://balazsvamosi1.github.io/chemistryvisualizer/
 This section supersedes older status wording below; the older sections retain historical decisions and backlog. This handoff is documentation only, not a new application release.
 
 ### Owner's requirements
@@ -15,7 +15,7 @@ This section supersedes older status wording below; the older sections retain hi
 | Area | Status |
 |---|---|
 | Levels 0–7 | 44 guided lessons, four-stage journey, 44 schematic SVGs, 44 glossary entries, 44 transfer questions; ten numerical questions; prerequisite links and depth selector. |
-| Levels 8–10 | Planned only; preview links to existing labs. No guided lessons yet. |
+| Levels 9–11 | Planned only; preview links to existing labs. No guided lessons yet. |
 | A1/A2/B1 | Initial correctness and interaction improvements implemented; further UI/assessment work open. |
 | B2/B3/B4 | Diagrams and glossary present; target-specific measurements, capture button and observation tables present; matching/ordering, adaptive review, measurement conclusions and bridge lessons incomplete. |
 | CHEM-1–6 | 19 optional chemistry workshop supplements in existing lessons. Mixtures, isotope and dipole exploration, equation balancing, reaction energy, neutralization and pH, separation accounting, valence/Lewis diagrams, intermolecular/metallic interactions, redox, kinetics, hydration, solubility and limiting reactants. Not 19 independently assessed lessons. |
@@ -24,7 +24,7 @@ This section supersedes older status wording below; the older sections retain hi
 | CHEM-8B | Active Lewis builder NOT committed. Previous implementation attempts failed reference validation. |
 | CHEM-7/8C/8D/8E/9 | Pending, see detailed sections below. |
 
-### Astrophysics branch (approved, independent from guided Level 8 gate)
+### Astrophysics branch (approved, independent from guided quantum Level 9 gate)
 - [x] Project license switched to PolyForm Strict 1.0.0 with the same additional permissions as Sci-Fi Universe Manager, effective from Beta 0.2154; earlier grants remain valid. Third-party rights preserved. Source notices in LICENSES/astrophysics.md.
 - [x] Advanced/Home Astrophysics Lab entry and initial four browser-only modes: gravity/potential, Lagrange points, Kepler orbits, N-body. Four upstream computational modules vendored without edits. No Python or backend needed by this lab. Numerical smoke checks, browser verification outstanding.
 - [ ] ASTRO-1 QA: real desktop/Android browser navigation, animation start/pause/reset, localization, plot scaling, vector and unit checks. Validate multi-body scenarios against reference trajectories and port upstream regression cases to Node.
@@ -34,8 +34,14 @@ This section supersedes older status wording below; the older sections retain hi
 - [ ] ASTRO-3 remaining: stellar physics, temperature-color/luminosity and spectra, procedural surface shaders; actual blackbody/spectral calculations separated from illustrative rendering. Static star catalogue only after source licensing and attribution audit.
 - [x] ASTRO-4 initial models (0.2156): weak-field precession and airless equilibrium, with comparison plots.
 - [ ] ASTRO-4 remaining: relativistic precession comparative experiment, planetary atmosphere/energy-balance models implemented in JavaScript (not Python), classroom-quality evidence and assessment.
-- [x] Guided Level 11 initial five lessons (gravity, orbits, stellar physics, energy balance, relativity), displayed before Level 8; existing IDs and progress preserved. Two measurements and comprehension question per lesson.
-- [ ] Level 11 QA, transfer questions, diagrams and extended coverage; later Levels 12–13: celestial mechanics, stellar/planetary physics, relativity; do not mark complete. Existing L0–10 path unchanged.
+- [x] Guided Level 8 initial five lessons (gravity, orbits, stellar physics, energy balance, relativity), displayed before Level 9; existing IDs and progress preserved. Two measurements and comprehension question per lesson.
+- [ ] Level 8 QA, transfer questions, diagrams and extended coverage; see ASTROPHYSICS_AUDIT.md. Existing L0–7 unchanged; former L8–10 renumbered L9–11.
+
+### Level 8 teaching audit (2026-11-29)
+- [ ] ASTRO-P0: bridge AU/light-year, inverse square and powers/roots, vector acceleration and circular motion, power/flux and Kelvin; add prerequisite links and three-depth teaching.
+- [ ] ASTRO-P1: guided Solar System, Lagrange and N-body, plasma/fusion, stellar composition and spectral lines (qualitative before quantum), atmospheres and greenhouse, evidence-based relativity introduction.
+- [ ] ASTRO-P2: transfer questions, numerical exercises, glossary, diagrams and misconception feedback; improve plot scale, spectrum legend, and capture default settings; browser and teacher/learner validation.
+- Detailed source-based review: [ASTROPHYSICS_AUDIT.md](ASTROPHYSICS_AUDIT.md).
 
 ### Immediate next work (in order)
 1. **NAV-QA / P0:** latest user reported mismatched laboratory links (moving particles went to density comparison). 0.2153 implements central route registry. Test all 44 actual clicks, concrete submode/preset, correct visual content and return, in browser desktop/mobile and all three languages. Particularly verify particles opens animated phase view (water/oxygen), ice water/ethanol, floating wood/iron, reaction water/carbon inside molecule tab, specific atom detail, H2O/O2 presets, stoichiometry solution mode, physics/wave selectors and local free-mode diffusion/scale/math. Test switching languages while a lab is open; the independent physics/wave render functions replace section children, so a return bar inserted inside those sections may be removed on re-render (risk identified from source, not browser-confirmed). Check return from stage 1 with one captured sample, stage 2, stage 3 including partially answered questions, and direct journey tab navigation. Current captured draft map is in memory only; persist safely across reload if desired. Do not claim preservation of unfinished quiz interaction or slider position without testing.
@@ -44,7 +50,7 @@ This section supersedes older status wording below; the older sections retain hi
 4. **CHEM-8E/P0:** integrate the 19 existing workshop exercises into measured evidence, independent conclusion/transfer assessment and progress, rather than adding more passive demos. Include progressive hints, matching/ordering and adaptive review.
 5. **CHEM-8C/8D:** actual separation apparatus (filter/funnel, condenser, cooling crystal growth linked to equilibrium solubility); weak/strong acids, dissociation, indicators, titration curves; reuse full acid-base lab. Verify solubility values with traceable sources and scientific units.
 6. **CHEM-7:** absorption/emission spectra, discrete transitions, wavelength-dependent optical response, flame-lab connection. Do not conflate classical interference with single-photon detection.
-7. Complete physics prerequisites (vectors, acceleration, work, period/oscillation, probability), C–G physical lab improvements and CHEM-9/H independent review. Level 8 expansion remains gated on P0 and browser smoke tests.
+7. Complete physics prerequisites (vectors, acceleration, work, period/oscillation, probability), C–G physical lab improvements and CHEM-9/H independent review. quantum Level 9 expansion remains gated on P0 and browser smoke tests.
 
 ### Source map for continuation
 All JS paths below are under `assets/js/`. Read current files before editing.
@@ -70,7 +76,7 @@ Latest chemistry source-review estimate was 8.25/10 (0.2151) versus 7.25/10 (0.2
 ## P0 — Stability and guided learning
 - [ ] Real Chromium/Android regression tests: all lab navigation, canvases, animation start/pause/reset, language changes, keyboard/touch, slider updates, switch between Hard and Sandbox, GitHub Pages deployment. Keep CI opt-in until explicitly approved.
 - [ ] Audit animation speed, responsive layout, reduced motion, canvas accessibility and all current scientific links. Distinguish numerical tests from browser and student tests.
-- [ ] Introduce a persistent, prerequisite-aware learning pathway (levels 0–10), separate from free exploration. No hard locks on advanced topics; recommend missing prerequisites.
+- [ ] Introduce a persistent, prerequisite-aware learning pathway (levels 0–11), separate from free exploration. No hard locks on advanced topics; recommend missing prerequisites.
 - [ ] Beginner-first home: Start/Continue journey, Free Explore, Games, Glossary, My Progress. One primary action per screen; keep existing navigation accessible without competing controls.
 - [ ] Reuse Academy guided flow and competency tracking; consolidate progress rather than create incompatible scoring. Store completion, attempts and misconceptions locally; do not equate completion or self-report with mastery.
 - [ ] Micro-lessons: curiosity → predict → manipulate → observe → explain → practice → transfer; 5–10 minutes, progressive hints, simpler explanation and prerequisite links, no mandatory timers. Accept mistakes without penalties. Show formulas after intuitive exploration.
@@ -89,9 +95,10 @@ Latest chemistry source-review estimate was 8.25/10 (0.2151) versus 7.25/10 (0.2
 | 5 Measurement and calculation | Ratios, units, graphs, scientific notation, mole, molar mass, concentration | Stoichiometry; add math/measurement bridge; teach elementary units already at level 1 |
 | 6 Classical physics | Force, motion, energy, potential, heat, electric fields | Add foundational labs; link molecular dynamics |
 | 7 Waves and light | Amplitude, frequency, wavelength, phase, wave speed, interference, standing waves, spectrum | Add wave explorer; connect flame spectra |
-| 8 Classical-to-quantum bridge | Photon, photoelectric effect, discrete energy levels, double slit, wave/particle duality | Add Light & Photon, Double Slit, Photoelectric, Energy Level labs |
-| 9 Quantum mechanics | Probability, complex amplitude, wavefunction, Born rule, orbitals, quantum numbers, tunneling | Probability explorer, mathematical scaffolding, existing wavefunction and tunneling labs |
-| 10 Quantum materials | Electronic bands, transport, defects, phonons, spin, quantum dots, optics, superconductivity, inverse fitting | Existing Quantum Materials Lab, guided prerequisites |
+| 8 Astrophysics | Gravity, orbits, stellar radiation, planetary energy balance, relativity | Five guided lessons; pedagogical expansion pending |
+| 9 Classical-to-quantum bridge | Photon, photoelectric effect, discrete energy levels, double slit, wave/particle duality | Add Light & Photon, Double Slit, Photoelectric, Energy Level labs |
+| 10 Quantum mechanics | Probability, complex amplitude, wavefunction, Born rule, orbitals, quantum numbers, tunneling | Probability explorer, mathematical scaffolding, existing wavefunction and tunneling labs |
+| 11 Quantum materials | Electronic bands, transport, defects, phonons, spin, quantum dots, optics, superconductivity, inverse fitting | Existing Quantum Materials Lab, guided prerequisites |
 
 ## P1 — Bridge lessons and integration
 - [ ] Chemical Reaction Explorer: qualitative particle rearrangement before balancing, limiting reagents and equations.
@@ -133,7 +140,7 @@ Latest chemistry source-review estimate was 8.25/10 (0.2151) versus 7.25/10 (0.2
 - [x] Level 7 waves and light: ten guided lessons and reusable independent lab covering mechanical waves, coupled wave parameters, phase, standing waves, sound, refraction, electromagnetic spectrum/photon energy, additive/subtractive color, optical energy balance and classical double-slit diffraction. Numerical checks passed; browser validation pending.
 
 ## Teaching and UX recovery program — audit of levels 0–7 (2026-11-28)
-**Release gate:** pause Level 8 expansion until the P0 corrections and educational scaffold are implemented and browser smoke tests pass. Preserve every existing independent periodic table, molecule builder, game and laboratory. Improve the journey layer and shared lab adapters; no wholesale rewrite. Keep beta 0.2 versioning, main branch, and HU/DE/EN. Scores are heuristic source-review estimates, not learner testing (physical/UX: L0 7/5, L1 6/5, L2 7/5, L3 7/5, L4 6/4, L5 7/4, L6 8/6, L7 8/6).
+**Release gate:** pause quantum Level 9 expansion until the P0 corrections and educational scaffold are implemented and browser smoke tests pass. Preserve every existing independent periodic table, molecule builder, game and laboratory. Improve the journey layer and shared lab adapters; no wholesale rewrite. Keep beta 0.2 versioning, main branch, and HU/DE/EN. Scores are heuristic source-review estimates, not learner testing (physical/UX: L0 7/5, L1 6/5, L2 7/5, L3 7/5, L4 6/4, L5 7/4, L6 8/6, L7 8/6).
 
 ### Batch A — correctness and functionality (P0)
 - [ ] Make tasks require actual changed parameters and comparison evidence, not a single arbitrary click. Distinguish observed/self-reported tasks from verified measurements; randomize or balance assessment positions, avoid rewarding guessing.
@@ -177,7 +184,7 @@ Latest chemistry source-review estimate was 8.25/10 (0.2151) versus 7.25/10 (0.2
 - [ ] Ensure every zero-energy channel is invisible and all passive energy balances close; no false colors for invisible light without explicit labeling.
 
 ### Batch H — re-audit and release gate
-- [ ] Reassess scientific accuracy, learning progression, visual clarity, all interactive controls, browser and student/teacher feedback. Prioritize demonstrated improvements over arbitrary 9/10 scores. Only then move to Level 8.
+- [ ] Reassess scientific accuracy, learning progression, visual clarity, all interactive controls, browser and student/teacher feedback. Prioritize demonstrated improvements over arbitrary 9/10 scores. Only then move to quantum Level 9.
 
 ### Design references (inspiration, not copied assets or code)
 - PhET: https://phet.colorado.edu/en/simulations/browse — direct manipulation, implicit scaffolding, progressive controls; atom, density, energy skate, wave interference, color vision.
@@ -253,11 +260,11 @@ Source-review estimate 8.25/10 versus 7.25/10 at 0.2147; not independent teacher
 
 ### Navigation recovery (0.2153)
 - [x] Explicit route registry covering all 44 existing lessons; density/phase scenarios, atom and molecule presets, reaction selection, stoichiometry mode and physics/wave experiment selection. Topics without a matching standalone lab use their own free experiment instead of an unrelated tab.
-- [x] Return-to-lesson control, current stage retained, captured partial guided measurements restored in the same session; free experiments do not affect assessment. Planned levels 8–10 link to relevant previews, not completed lessons.
+- [x] Return-to-lesson control, current stage retained, captured partial guided measurements restored in the same session; free experiments do not affect assessment. Planned levels 9–11 link to relevant previews, not completed lessons.
 - [ ] Browser/mobile end-to-end checks of all routes and language changes; persistent partial draft storage across reload not implemented.
 
 ## Next implementation milestone
-P0: NAV-QA and B3 reachability/measurement validation first; then CHEM-8B and CHEM-8E, CHEM-8C/D, CHEM-7 and physics bridges. Follow CURRENT HANDOFF above; Level 8 deferred.
+P0: NAV-QA and B3 reachability/measurement validation first; then CHEM-8B and CHEM-8E, CHEM-8C/D, CHEM-7 and physics bridges. Follow CURRENT HANDOFF above; Quantum Level 9 deferred.
 
 ## Constraints
 Keep the static GitHub Pages experience and existing features; preserve current PolyForm Strict project terms and existing third-party rights; audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.
