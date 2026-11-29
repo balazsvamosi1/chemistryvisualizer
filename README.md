@@ -1,6 +1,9 @@
-# 3D Chemistry Lab — Beta 0.2159
+# 3D Chemistry Lab — Beta 0.2160
 
 **Current license (0.2154 onward):** [PolyForm Strict 1.0.0 with additional permissions](LICENSE.md). Earlier Apache-2.0 grants and third-party licenses remain unaffected. Historical release notes below are not current license statements.
+
+## Beta 0.2160 — Stellar evolution atlas
+- Five representative initial-mass scenarios (M/G/A/B/O), animated lifecycle, clickable schematic stellar cutaways, nuclear products and cooler-zone molecule examples. Scientific references and scope in STELLAR_EVOLUTION.md. No new third-party code or dependencies. Browser verification pending.
 
 ## Beta 0.2159 — Astrophysics follow-up audit
 - Ten numerical questions, separate prediction and comprehension prompts, five matching independent lab modes, fixed-scale spectrum option and orbit clipping correction. Source validation only; browser and independent teacher tests pending.

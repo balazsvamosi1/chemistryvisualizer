@@ -31,3 +31,6 @@ Implemented ten guided lessons, prerequisite links, explanation tabs, examples a
 
 ## 0.2159 follow-up audit
 Added ten numerical checks before transfer, distinct prediction/check prompts for new lessons, correct matching standalone modes, a fixed reference spectral comparison, and orbit scale adjustment to fit 4 AU. Remaining: independent learner/teacher testing, true animated guided orbit, integrated N-body measurements, physical atmosphere model, calibrated spectral colors and explicit glossary. Beginner and school text still shares material; do not claim full depth differentiation. Numeric input exercises are not mastery proof.
+
+## 0.2160 stellar evolution audit
+Added separate original-code stellar atlas with five illustrative initial masses and stage sequences, schematic cutaway, nuclear processes and cool-region molecule examples. The M dwarf's final remnant is explicitly theoretical; high-mass outcomes are examples, not deterministic thresholds; CNO is catalytic, fusion is nuclear and molecules are external/cool. Equal phase animation intervals are not physical durations. Current mass, radius, temperature and luminosity by phase are not computed; initial mass and representative main-sequence properties only. Browser and independent evaluation remain open.
