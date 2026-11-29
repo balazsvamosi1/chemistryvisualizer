@@ -582,3 +582,5 @@ Automated checks: **20/20 targeted headless Bunsen and education tests passed**.
 - For the ten curated learning pairs, an expanded comparison displays two independent structural viewers when both catalogue models exist, alongside the existing prediction question and scientific explanation.
 - Source-level verification checked that all 68 built-in structure entries yield valid drawable geometry, and a dedicated test file `tests/material-preview.test.cjs` covers geometry, event handlers, language/navigation and DOM state invariants. Browser-based manual and end-to-end tests have not yet been run.
 - Original Apache-2.0 implementation with no external runtime dependencies, compatible with GitHub Pages.
+
+<!-- Pages publication retry: Beta 0.2162 -->
