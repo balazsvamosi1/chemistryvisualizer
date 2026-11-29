@@ -28,3 +28,6 @@ Desktop/Android real-browser navigation, capture, localization, scale/plot check
 
 ## 0.2158 follow-up
 Implemented ten guided lessons, prerequisite links, explanation tabs, examples and transfer questions; initial model capture and common-scale orbit drawing. New activities: light-travel time, approximate solar axes, L4/L5 stability threshold, approximate fusion energy and illustrative hydrogen/sodium absorption lines. Limitations: beginner and school explanations overlap; no dedicated numerical input, no full N-body guided integration, no atmospheric radiative transfer, no absolute spectrum comparison yet; browser and independent teacher verification pending.
+
+## 0.2159 follow-up audit
+Added ten numerical checks before transfer, distinct prediction/check prompts for new lessons, correct matching standalone modes, a fixed reference spectral comparison, and orbit scale adjustment to fit 4 AU. Remaining: independent learner/teacher testing, true animated guided orbit, integrated N-body measurements, physical atmosphere model, calibrated spectral colors and explicit glossary. Beginner and school text still shares material; do not claim full depth differentiation. Numeric input exercises are not mastery proof.

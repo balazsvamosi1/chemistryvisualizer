@@ -2,11 +2,11 @@ import {NBodySystem,G,suggestedStep,reliability} from './nbody-core.js';
 import {fieldAt,lagrange,sampleField} from './gravity-field-core.js';
 import {elements,state,orbitLine} from './universe3d-smallbodies.js';
 import {KM_PER_SOURCE_AXIS} from './universe3d-math.js';
-import {mountAdvanced} from './astro-experiments.js?v=0.2156';
+import {mountAdvanced} from './astro-experiments.js?v=0.2159';
 const AU=KM_PER_SOURCE_AXIS*1000,MS=1.98847e30,ME=5.9722e24,DAY=86400,PI=Math.PI;
 const $=id=>document.getElementById(id),host=$('astrophysicsSection'),tab=$('astrophysicsTab');
 const lang=()=>Math.max(0,['hu','de','en'].indexOf(['hu','de','en'].find(k=>$(k)?.classList.contains('active')))),tr=(...v)=>v[lang()],e=(tag,s)=>{const n=document.createElement(tag);if(s!==undefined)n.textContent=s;return n;};
-const names=()=>[tr('Gravitációs tér','Gravitationsfeld','Gravity field'),tr('Lagrange-pontok','Lagrange-Punkte','Lagrange points'),tr('Kepler-pálya','Keplerbahn','Kepler orbit'),tr('N-test szimuláció','N-Körper-Simulation','N-body simulation'),tr('3D Naprendszer','3D-Sonnensystem','3D Solar System'),tr('Csillagfizika','Sternphysik','Stellar physics'),tr('Relativisztikus precesszió','Relativistische Präzession','Relativistic precession'),tr('Bolygó energiamérlege','Planetare Energiebilanz','Planetary energy balance')];
+const names=()=>[tr('Gravitációs tér','Gravitationsfeld','Gravity field'),tr('Lagrange-pontok','Lagrange-Punkte','Lagrange points'),tr('Kepler-pálya','Keplerbahn','Kepler orbit'),tr('N-test szimuláció','N-Körper-Simulation','N-body simulation'),tr('3D Naprendszer','3D-Sonnensystem','3D Solar System'),tr('Csillagfizika','Sternphysik','Stellar physics'),tr('Relativisztikus precesszió','Relativistische Präzession','Relativistic precession'),tr('Bolygó energiamérlege','Planetare Energiebilanz','Planetary energy balance'),tr('Fényút','Lichtlaufzeit','Light travel time'),tr('Bolygók összehasonlítása','Planetenvergleich','Planet comparison'),tr('L4/L5 stabilitás','L4/L5-Stabilität','L4/L5 stability'),tr('Magfúzió','Kernfusion','Nuclear fusion'),tr('Színképvonalak','Spektrallinien','Spectral lines')];
 let solarCleanup=null,mode=0,run=false,raf=0,last=0,t=0,sys=null,trace=[],params={},canvas,ctx,out,controls,play,description,selector,gridCache=null;
 const plane={P:[1,0,0],Q:[0,1,0]},palette=['#f5bc67','#7bb8f3','#ef8e77','#9edbc4'];
 function pair(ratio=1){const m=ME*ratio,d=AU,v=Math.sqrt(G*(MS+m)/d);return [{name:'Sun',mass:MS,radius:6.957e8,r:[0,0,0],v:[0,0,0],parent:-1},{name:'Planet',mass:m,radius:6.371e6,r:[d,0,0],v:[0,v,0],parent:0}];}
