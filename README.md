@@ -1,6 +1,9 @@
-# 3D Chemistry Lab — Beta 0.2160
+# 3D Chemistry Lab — Beta 0.2161
 
 **Current license (0.2154 onward):** [PolyForm Strict 1.0.0 with additional permissions](LICENSE.md). Earlier Apache-2.0 grants and third-party licenses remain unaffected. Historical release notes below are not current license statements.
+
+## Beta 0.2161 — Stellar and astrophysics audit corrections
+- Interactive HR diagram, illustrative phase mass/radius/temperature/age and Stefan–Boltzmann luminosity, isolated reuse of existing 3D molecule viewer, animated Kepler orbit, grey atmosphere model and lesson return correction. Source checks only; browser QA pending.
 
 ## Beta 0.2160 — Stellar evolution atlas
 - Five representative initial-mass scenarios (M/G/A/B/O), animated lifecycle, clickable schematic stellar cutaways, nuclear products and cooler-zone molecule examples. Scientific references and scope in STELLAR_EVOLUTION.md. No new third-party code or dependencies. Browser verification pending.

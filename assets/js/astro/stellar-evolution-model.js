@@ -400,3 +400,18 @@ he:[['Envelope',1,'#d97842'],['H → He shell',.45,'#f6ad52'],['He → C/O core'
 agb:[['Envelope',1,'#bb4c35'],['H shell',.30,'#e98a40'],['He shell',.22,'#ffcf68'],['Inert C/O core',.13,'#e9e9ff']],
 shell:[['H-rich envelope',1,'#ba4637'],['H → He',.74,'#e67543'],['He → C/O',.57,'#f6b555'],['C burning',.44,'#e4d06e'],['Ne burning',.34,'#80b8ae'],['O burning',.25,'#83a3d7'],['Si burning',.17,'#b4a5dc'],['Fe-group core',.09,'#e6e8f0']]
 };
+
+// Representative teaching anchors [mass/Msun, radius/Rsun, Teff/K, age/yr]; not fitted evolution tracks.
+// Null means no meaningful stellar photosphere / unavailable age.
+export const anchors={
+M:{red:[.2,.23,3200,1e9],future:[.19,.025,10000,null]},
+G:{proto:[.8,3,4000,1e6],sun:[1,1,5772,4.6e9],giant:[.95,80,3500,1.1e10],he:[.9,10,4800,1.12e10],agb:[.7,180,3000,1.13e10],nebula:[.55,.1,100000,1.131e10],wd:[.55,.013,25000,1.132e10]},
+A:{proto:[2,4,5000,1e6],intermediate:[2.5,2.1,9500,3e8],giant:[2.4,45,4200,7.5e8],he:[2.3,15,4800,8e8],agb:[1.5,220,3200,8.5e8],nebula:[.65,.12,100000,8.51e8],wd:[.65,.012,25000,8.52e8]},
+B:{proto:[10,7,12000,1e5],hot:[12,5,25000,1e7],he:[11,300,3800,2e7],shell:[10,500,3500,2.1e7],ns:[1.4,12/695700,null,2.101e7]},
+O:{proto:[25,10,18000,1e5],hot:[35,10,40000,2e6],he:[25,20,25000,5e6],shell:[15,5,60000,5.5e6],bh:[8,null,null,5.501e6]}
+};
+export function phaseProperties(profile,stage){const v=anchors[profile]?.[stage];if(!v)return null;const [mass,radius,temp,age]=v;return {mass,radius,temp,age,luminosity:radius&&temp?radius**2*(temp/5772)**4:null};}
+export const moleculeGraphs={
+'H₂':{atoms:['H','H'],bonds:[[0,1,1]]},'CO':{atoms:['C','O'],bonds:[[0,1,3]]},'H₂O':{atoms:['O','H','H'],bonds:[[0,1,1],[0,2,1]]},'OH':{atoms:['O','H'],bonds:[[0,1,1]]},'TiO':{atoms:['Ti','O'],bonds:[[0,1,1]]},'SiO':{atoms:['Si','O'],bonds:[[0,1,1]]},'CN':{atoms:['C','N'],bonds:[[0,1,3]]},'HCN':{atoms:['H','C','N'],bonds:[[0,1,1],[1,2,3]]},'C₂H₂':{atoms:['H','C','C','H'],bonds:[[0,1,1],[1,2,3],[2,3,1]]}
+};
+export function moleculesFor(stage){return Object.keys(moleculeGraphs).filter(k=>stage.molecules.split(/[,; ()]+/).includes(k));}

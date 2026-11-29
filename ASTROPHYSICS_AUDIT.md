@@ -34,3 +34,6 @@ Added ten numerical checks before transfer, distinct prediction/check prompts fo
 
 ## 0.2160 stellar evolution audit
 Added separate original-code stellar atlas with five illustrative initial masses and stage sequences, schematic cutaway, nuclear processes and cool-region molecule examples. The M dwarf's final remnant is explicitly theoretical; high-mass outcomes are examples, not deterministic thresholds; CNO is catalytic, fusion is nuclear and molecules are external/cool. Equal phase animation intervals are not physical durations. Current mass, radius, temperature and luminosity by phase are not computed; initial mass and representative main-sequence properties only. Browser and independent evaluation remain open.
+
+## 0.2161 follow-up
+Corrected lack of phase properties and HR diagram, reused the existing viewer geometry/projection/sphere functions via isolated mount, added animated Kepler orbit with instantaneous radius and speed, single-layer grey atmosphere surface-temperature model and correct atlas return navigation. No external code. Remaining: full N-body guided measurements, glossary, language localization of molecular context and more differentiated teaching. Phase anchors are illustrative and not validated against stellar evolution tracks. Browser execution remains unverified.

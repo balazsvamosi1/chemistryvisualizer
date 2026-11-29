@@ -8,14 +8,13 @@ panel.innerHTML='<div class="view3d-toolbar"><h3 id="model3DTitle">3D molekulanÃ
 editor.parentNode.appendChild(panel);
 const cvs=document.getElementById('mol3D'),ctx=cvs.getContext('2d');
 let yaw=-0.55,pitch=0.28,zoom=1.0,drag=false,px=0,py=0,display='ball',lastGraph='',coordinates=[];
-const colors={H:'#eaf6ff',C:'#647d97',O:'#ff6469',N:'#5b93ff',S:'#ebcb55',P:'#f5a45c',Cl:'#89d975',F:'#b0e86f',Br:'#b8785a',I:'#9a79d8',Na:'#baa0ea',Fe:'#c9a176'};
+const colors={H:'#eaf6ff',C:'#647d97',O:'#ff6469',N:'#5b93ff',S:'#ebcb55',P:'#f5a45c',Cl:'#89d975',F:'#b0e86f',Br:'#b8785a',I:'#9a79d8',Na:'#baa0ea',Fe:'#c9a176',Si:'#d3ad75',Ti:'#9ab0bb'};
 const radius={H:12,C:19,N:18,O:18,F:17,Cl:22,S:23,P:22,Na:24,Fe:24};
 const vec=(x,y,z)=>({x,y,z});
 const length=v=>Math.hypot(v.x,v.y,v.z)||1;
 const sub=(a,b)=>vec(a.x-b.x,a.y-b.y,a.z-b.z);
 const norm=v=>{let l=length(v);return vec(v.x/l,v.y/l,v.z/l)};
-function buildCoordinates(){
- const nodes=molAtoms,edges=molBonds;const n=nodes.length;
+function buildCoordinates(nodes=molAtoms,edges=molBonds){const n=nodes.length;
  if(!n)return [];
  const reference=window.ChemistryEngine?.referenceGeometry(nodes,edges);
  if(reference)return reference;
@@ -54,16 +53,16 @@ function buildCoordinates(){
  }
  return result;
 }
-function project(v,w,h,scale){
- let x=v.x*Math.cos(yaw)+v.z*Math.sin(yaw),z=-v.x*Math.sin(yaw)+v.z*Math.cos(yaw);
- let y=v.y*Math.cos(pitch)-z*Math.sin(pitch),depth=v.y*Math.sin(pitch)+z*Math.cos(pitch);
+function project(v,w,h,scale,angle=yaw,tilt=pitch){
+ let x=v.x*Math.cos(angle)+v.z*Math.sin(angle),z=-v.x*Math.sin(angle)+v.z*Math.cos(angle);
+ let y=v.y*Math.cos(tilt)-z*Math.sin(tilt),depth=v.y*Math.sin(tilt)+z*Math.cos(tilt);
  let perspective=3.8/(3.8+depth*.12);
  return {x:w/2+x*scale*perspective,y:h/2+y*scale*perspective,z:depth,p:perspective};
 }
-function sphere(x,y,r,color){
- const g=ctx.createRadialGradient(x-r*.32,y-r*.37,r*.05,x,y,r);
+function sphere(x,y,r,color,ctx2=ctx){
+ const g=ctx2.createRadialGradient(x-r*.32,y-r*.37,r*.05,x,y,r);
  g.addColorStop(0,'#fff');g.addColorStop(.14,color);g.addColorStop(.65,color);g.addColorStop(1,'#111c2d');
- ctx.beginPath();ctx.arc(x,y,Math.max(2,r),0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#ffffff55';ctx.lineWidth=1;ctx.stroke();
+ ctx2.beginPath();ctx2.arc(x,y,Math.max(2,r),0,Math.PI*2);ctx2.fillStyle=g;ctx2.fill();ctx2.strokeStyle='#ffffff55';ctx2.lineWidth=1;ctx2.stroke();
 }
 function render3D(){
  if(document.hidden||cvs.getClientRects().length===0){setTimeout(()=>requestAnimationFrame(render3D),250);return}
@@ -117,5 +116,11 @@ cvs.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-px)*.009;
 cvs.addEventListener('pointerup',()=>drag=false);cvs.addEventListener('pointercancel',()=>drag=false);
 cvs.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.4,Math.min(3.5,zoom*Math.exp(-e.deltaY*.001)))},{passive:false});
 let touches=null;cvs.addEventListener('touchmove',e=>{if(e.touches.length!==2)return;let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(touches)zoom=Math.max(.4,Math.min(3.5,zoom*d/touches));touches=d},{passive:true});cvs.addEventListener('touchend',()=>{touches=null});
+// Reusable isolated instance; shares geometry, projection, palette and sphere renderer with editor.
+window.ChemistryMoleculeViewer={mount(host,nodes,edges,language='en'){
+const c=document.createElement('canvas');c.width=480;c.height=260;c.style.cssText='width:100%;max-width:480px;touch-action:none;display:block';c.setAttribute('aria-label','3D molecule');host.append(c);const g=c.getContext('2d');let y=-.55,p=.28,z=1,drag=null;const coords=buildCoordinates(nodes,edges);
+function draw(){if(!g)return;g.clearRect(0,0,480,260);const max=Math.max(1,...coords.map(v=>Math.hypot(v.x,v.y,v.z)));const pts=coords.map(v=>project(v,480,260,90*z/(max+.5),y,p));const index=new Map(nodes.map((n,i)=>[n.id,i]));const objects=[];for(const b of edges){const i=index.get(b.a),k=index.get(b.b);if(i!==undefined&&k!==undefined)objects.push({i,k,depth:(pts[i].z+pts[k].z)/2,b});}nodes.forEach((n,i)=>objects.push({i,n,depth:pts[i].z}));objects.sort((a,b)=>b.depth-a.depth);for(const o of objects){const v=pts[o.i];if(o.b){const w=pts[o.k],dx=w.x-v.x,dy=w.y-v.y,l=Math.hypot(dx,dy)||1;g.strokeStyle='#b5ddec';g.lineWidth=4;for(let k=0;k<(o.b.order||1);k++){const d=(k-((o.b.order||1)-1)/2)*5;g.beginPath();g.moveTo(v.x-d*dy/l,v.y+d*dx/l);g.lineTo(w.x-d*dy/l,w.y+d*dx/l);g.stroke();}}else{sphere(v.x,v.y,(radius[o.n.s]||19)*v.p,colors[o.n.s]||'#b9b6b4',g);g.fillStyle=o.n.s==='H'?'#1b3449':'white';g.font='bold 12px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(o.n.s,v.x,v.y);}}}
+c.onpointerdown=ev=>{drag=[ev.clientX,ev.clientY];c.setPointerCapture(ev.pointerId);};c.onpointermove=ev=>{if(!drag)return;y+=(ev.clientX-drag[0])*.01;p=Math.max(-1.5,Math.min(1.5,p+(ev.clientY-drag[1])*.01));drag=[ev.clientX,ev.clientY];draw();};c.onpointerup=c.onpointercancel=()=>{drag=null;};c.addEventListener('wheel',ev=>{ev.preventDefault();z=Math.max(.5,Math.min(2,z*Math.exp(-ev.deltaY*.001)));draw();},{passive:false});draw();return()=>c.remove();
+}};
 updateLabels();requestAnimationFrame(render3D);
 })();

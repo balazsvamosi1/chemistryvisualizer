@@ -10,3 +10,6 @@ References:
 - ATOMIUM molecular inventory, https://doi.org/10.1051/0004-6361/202347632
 - NASA Chandra field guide: https://chandra.si.edu/xray_sources/stellar_evolution.html
 Source-level checks only; desktop/mobile visual and learner tests pending.
+
+## Beta 0.2161
+Phase anchors are deliberately illustrative, not extracted from MIST/PARSEC. Luminosity is computed as (R/Rsun)^2 (T/5772 K)^4. Missing photospheric properties shown as unavailable. HR axis temperature decreases to the right; points link discrete teaching phases only. Molecules use the existing software renderer through an isolated mount, not a second renderer engine. Bond drawings are schematic, not measured geometry or quantum chemistry. The grey atmosphere is a single IR-emitting layer, not a climate forecast. No browser test performed.
