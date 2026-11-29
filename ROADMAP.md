@@ -2,7 +2,7 @@
 Updated 2026-11-28. Development target: a child with no prior knowledge can progress from everyday matter to introductory quantum mechanics and materials science. Existing labs remain accessible; guided learning is an additional layer. Priority P0 = blockers/foundations, P1 = important, P2 = later, P3 = research extensions. Completed work belongs in the README release history; proposed work is not complete until tested.
 
 ## CURRENT HANDOFF — read this first (2026-11-28)
-**Repository:** balazsvamosi1/chemistryvisualizer · branch main · application Beta 0.2157 (3D Solar System; prior navigation baseline commit `97239b3eeaea8432e0ff76979acdc47f47ea716b`). Live URL: https://balazsvamosi1.github.io/chemistryvisualizer/
+**Repository:** balazsvamosi1/chemistryvisualizer · branch main · application Beta 0.2158 (3D Solar System; prior navigation baseline commit `97239b3eeaea8432e0ff76979acdc47f47ea716b`). Live URL: https://balazsvamosi1.github.io/chemistryvisualizer/
 This section supersedes older status wording below; the older sections retain historical decisions and backlog. This handoff is documentation only, not a new application release.
 
 ### Owner's requirements
@@ -38,6 +38,7 @@ This section supersedes older status wording below; the older sections retain hi
 - [ ] Level 8 QA, transfer questions, diagrams and extended coverage; see ASTROPHYSICS_AUDIT.md. Existing L0–7 unchanged; former L8–10 renumbered L9–11.
 
 ### Level 8 teaching audit (2026-11-29)
+- [x] 0.2158 initial ten-lesson expansion, prerequisite links, depth tabs, worked examples and transfer checks; default capture and orbit size fix. Remaining: genuine animated orbit, numeric exercises, full Lagrange/N-body and greenhouse experiments, independent validation.
 - [ ] ASTRO-P0: bridge AU/light-year, inverse square and powers/roots, vector acceleration and circular motion, power/flux and Kelvin; add prerequisite links and three-depth teaching.
 - [ ] ASTRO-P1: guided Solar System, Lagrange and N-body, plasma/fusion, stellar composition and spectral lines (qualitative before quantum), atmospheres and greenhouse, evidence-based relativity introduction.
 - [ ] ASTRO-P2: transfer questions, numerical exercises, glossary, diagrams and misconception feedback; improve plot scale, spectrum legend, and capture default settings; browser and teacher/learner validation.

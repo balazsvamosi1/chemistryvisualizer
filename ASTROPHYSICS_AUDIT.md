@@ -25,3 +25,6 @@ Existing five lessons bypass standard depth selector, glossary, transfer assessm
 
 ## Verification outstanding
 Desktop/Android real-browser navigation, capture, localization, scale/plot checks, numerical regression execution, independent teacher and learner feedback. Do not claim completion or 9/10 quality before evidence.
+
+## 0.2158 follow-up
+Implemented ten guided lessons, prerequisite links, explanation tabs, examples and transfer questions; initial model capture and common-scale orbit drawing. New activities: light-travel time, approximate solar axes, L4/L5 stability threshold, approximate fusion energy and illustrative hydrogen/sodium absorption lines. Limitations: beginner and school explanations overlap; no dedicated numerical input, no full N-body guided integration, no atmospheric radiative transfer, no absolute spectrum comparison yet; browser and independent teacher verification pending.

@@ -1,6 +1,9 @@
-# 3D Chemistry Lab — Beta 0.2157
+# 3D Chemistry Lab — Beta 0.2158
 
 **Current license (0.2154 onward):** [PolyForm Strict 1.0.0 with additional permissions](LICENSE.md). Earlier Apache-2.0 grants and third-party licenses remain unaffected. Historical release notes below are not current license statements.
+
+## Beta 0.2158 — Level 8 teaching expansion
+- Ten guided astrophysics lessons, prerequisite links, three explanation tabs, worked examples, two model observations and separate transfer checks. Added light-travel time, planet comparison, L4/L5 stability, fusion energy and schematic element spectra. Initial measurement capture and orbit scale corrected. Browser validation pending.
 
 ## Beta 0.2157 — Learning sequence correction
 - Astrophysics is now Level 8; quantum bridge, mechanics and materials are Levels 9–11. Lesson IDs and stored progress are unchanged. Source audit and prioritized teaching improvements documented in ROADMAP.md and ASTROPHYSICS_AUDIT.md. No claim of independent teacher or browser validation.
