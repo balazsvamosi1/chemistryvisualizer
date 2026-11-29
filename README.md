@@ -1,4 +1,10 @@
-# 3D Chemistry Lab — Beta 0.2153
+# 3D Chemistry Lab — Beta 0.2154
+
+**Current license (0.2154 onward):** [PolyForm Strict 1.0.0 with additional permissions](LICENSE.md). Earlier Apache-2.0 grants and third-party licenses remain unaffected. Historical release notes below are not current license statements.
+
+## Beta 0.2154 — Astrophysics Lab (first browser-only release)
+- Advanced menu and Home entry; gravity field/potential, Lagrange points, Kepler orbits, N-body orbit integration with energy/angular momentum diagnostics. Pure browser JavaScript and Canvas; no backend, Python or external requests for these modes.
+- Four upstream ES modules copied unchanged from Sci-Fi Universe Manager; provenance and scope in LICENSES/astrophysics.md. Static idealized initial conditions, not live ephemerides. Numeric checks, not browser-certified.
 
 **Development roadmap:** [ROADMAP.md](ROADMAP.md) — consolidated beginner-to-quantum learning pathway, existing scientific backlog and test priorities.
 

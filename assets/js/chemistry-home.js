@@ -1,4 +1,4 @@
-/* Chemistry Lab 0.2105 — student-friendly welcome screen. Apache-2.0. */
+/* Chemistry Lab 0.2105 — student-friendly welcome screen. Original historical release; current project licensing: LICENSE.md. */
 (()=>{
 'use strict';
 if(typeof document==='undefined')return;
@@ -26,6 +26,7 @@ const cards=[
 [1,'waveLightTab',['Hullámok és fény','Wellen und Licht','Waves & Light'],['Hullámok, fotonok, optika és színek.','Wellen, Photonen, Optik und Farben.','Waves, photons, optics and color.']],
 [3,'physicsTab',['Molekulafizika','Molekülphysik','Molecular physics'],['Referenciaadatok; néhány funkcióhoz helyi szerver kell.','Referenzdaten; manche Funktionen brauchen einen lokalen Server.','Reference data; some features need a local server.']],
 [3,'quantumMaterialsTab',['Kvantumanyag-labor','Quantenmateriallabor','Quantum Materials Lab'],['Elektron- és iontranszport, kristályhibák, fononok és alagúthatás.','Elektronen- und Ionentransport, Kristallfehler, Phononen und Tunneleffekt.','Electron and ion transport, defects, phonons and tunneling.']],
+[3,'astrophysicsTab',['Asztrofizika','Astrophysik','Astrophysics'],['Gravitáció, Kepler-pályák, Lagrange-pontok és N-test szimuláció.','Gravitation, Keplerbahnen, Lagrangepunkte und N-Körper-Simulation.','Gravity, Kepler orbits, Lagrange points and N-body simulation.']],
 [3,'specTab',['Spekulatív fizika','Spekulative Physik','Speculative physics'],['Válaszd szét a bevett tudományt és a feltételezéseket.','Unterscheide gesicherte Physik von Hypothesen.','Compare established physics with hypotheses.']]
 ];
 const make=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e;};

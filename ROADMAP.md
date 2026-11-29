@@ -2,7 +2,7 @@
 Updated 2026-11-28. Development target: a child with no prior knowledge can progress from everyday matter to introductory quantum mechanics and materials science. Existing labs remain accessible; guided learning is an additional layer. Priority P0 = blockers/foundations, P1 = important, P2 = later, P3 = research extensions. Completed work belongs in the README release history; proposed work is not complete until tested.
 
 ## CURRENT HANDOFF — read this first (2026-11-28)
-**Repository:** balazsvamosi1/chemistryvisualizer · branch main · application Beta 0.2153 · last application commit `97239b3eeaea8432e0ff76979acdc47f47ea716b`. Live URL: https://balazsvamosi1.github.io/chemistryvisualizer/
+**Repository:** balazsvamosi1/chemistryvisualizer · branch main · application Beta 0.2154 (Astrophysics starter; prior navigation baseline commit `97239b3eeaea8432e0ff76979acdc47f47ea716b`). Live URL: https://balazsvamosi1.github.io/chemistryvisualizer/
 This section supersedes older status wording below; the older sections retain historical decisions and backlog. This handoff is documentation only, not a new application release.
 
 ### Owner's requirements
@@ -23,6 +23,15 @@ This section supersedes older status wording below; the older sections retain hi
 | Navigation | 44 explicit routes and return-to-lesson implementation at 0.2153; same-session partial captured measurements preserved; 44 static route checks passed. Browser behavior not yet verified. |
 | CHEM-8B | Active Lewis builder NOT committed. Previous implementation attempts failed reference validation. |
 | CHEM-7/8C/8D/8E/9 | Pending, see detailed sections below. |
+
+### Astrophysics branch (approved, independent from guided Level 8 gate)
+- [x] Project license switched to PolyForm Strict 1.0.0 with the same additional permissions as Sci-Fi Universe Manager, effective from Beta 0.2154; earlier grants remain valid. Third-party rights preserved. Source notices in LICENSES/astrophysics.md.
+- [x] Advanced/Home Astrophysics Lab entry and initial four browser-only modes: gravity/potential, Lagrange points, Kepler orbits, N-body. Four upstream computational modules vendored without edits. No Python or backend needed by this lab. Numerical smoke checks, browser verification outstanding.
+- [ ] ASTRO-1 QA: real desktop/Android browser navigation, animation start/pause/reset, localization, plot scaling, vector and unit checks. Validate multi-body scenarios against reference trajectories and port upstream regression cases to Node.
+- [ ] ASTRO-2: 3D Solar System with static public reference data and optional locally bundled MIT Three.js/OrbitControls; audit dependencies and attribution; no private fictional data. Orbital inclination, moons, asteroids, comets, camera and time controls.
+- [ ] ASTRO-3: stellar physics, temperature-color/luminosity and spectra, procedural surface shaders; actual blackbody/spectral calculations separated from illustrative rendering. Static star catalogue only after source licensing and attribution audit.
+- [ ] ASTRO-4: relativistic precession comparative experiment, planetary atmosphere/energy-balance models implemented in JavaScript (not Python), classroom-quality evidence and assessment.
+- [ ] Later guided Levels 11–13: celestial mechanics, stellar/planetary physics, relativity; do not mark complete. Existing L0–10 path unchanged.
 
 ### Immediate next work (in order)
 1. **NAV-QA / P0:** latest user reported mismatched laboratory links (moving particles went to density comparison). 0.2153 implements central route registry. Test all 44 actual clicks, concrete submode/preset, correct visual content and return, in browser desktop/mobile and all three languages. Particularly verify particles opens animated phase view (water/oxygen), ice water/ethanol, floating wood/iron, reaction water/carbon inside molecule tab, specific atom detail, H2O/O2 presets, stoichiometry solution mode, physics/wave selectors and local free-mode diffusion/scale/math. Test switching languages while a lab is open; the independent physics/wave render functions replace section children, so a return bar inserted inside those sections may be removed on re-render (risk identified from source, not browser-confirmed). Check return from stage 1 with one captured sample, stage 2, stage 3 including partially answered questions, and direct journey tab navigation. Current captured draft map is in memory only; persist safely across reload if desired. Do not claim preservation of unfinished quiz interaction or slider position without testing.
@@ -247,4 +256,4 @@ Source-review estimate 8.25/10 versus 7.25/10 at 0.2147; not independent teacher
 P0: NAV-QA and B3 reachability/measurement validation first; then CHEM-8B and CHEM-8E, CHEM-8C/D, CHEM-7 and physics bridges. Follow CURRENT HANDOFF above; Level 8 deferred.
 
 ## Constraints
-Keep the static GitHub Pages experience and existing features; preserve Apache-2.0 compatibility and audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.
+Keep the static GitHub Pages experience and existing features; preserve current PolyForm Strict project terms and existing third-party rights; audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.
