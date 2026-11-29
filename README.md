@@ -1,6 +1,9 @@
-# 3D Chemistry Lab — Beta 0.2161
+# 3D Chemistry Lab — Beta 0.2162
 
 **Current license (0.2154 onward):** [PolyForm Strict 1.0.0 with additional permissions](LICENSE.md). Earlier Apache-2.0 grants and third-party licenses remain unaffected. Historical release notes below are not current license statements.
+
+## Beta 0.2162 — Prerequisites and measured astrophysics
+- Six additional guided lessons (four bridges, N-body and stellar lifecycle), 16 localized glossaries, existing N-body integrator reused for 365-day controlled comparison, greenhouse graph responds to emissivity, HR axis direction corrected. Source checks; browser validation pending.
 
 ## Beta 0.2161 — Stellar and astrophysics audit corrections
 - Interactive HR diagram, illustrative phase mass/radius/temperature/age and Stefan–Boltzmann luminosity, isolated reuse of existing 3D molecule viewer, animated Kepler orbit, grey atmosphere model and lesson return correction. Source checks only; browser QA pending.
