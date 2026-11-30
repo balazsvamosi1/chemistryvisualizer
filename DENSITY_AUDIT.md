@@ -6,3 +6,6 @@ Added reciprocal density/mass/volume exercises, distinct transfer questions for 
 
 ## 0.2168
 Six phase transitions with conserved 72 markers, 100 g mass, phase fraction, endpoint and instantaneous density/volume, water anomaly, CO₂ at 1 atm. Fixed undefined speed5 reference. Added regression tests; not run in browser. Other audit work remains deferred.
+
+## 0.2169 — Grade 7 worksheet
+All six task groups represented; calculation and unit selection scored together; conceptual items adapted to selected response. German mock exam intentionally uses school language. Numerical regression tests added, runtime execution pending. Not a guarantee of student attainment.

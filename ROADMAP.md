@@ -305,3 +305,6 @@ Keep the static GitHub Pages experience and existing features; preserve current 
 
 - [x] Six phase-change animations with mass conservation and phase-fraction-derived volume/density (0.2168); gas animation reference error fixed.
 - [ ] Browser QA and independent educational validation; other simulation enhancements remain deferred.
+
+- [x] Klasse 7 worksheet alignment: cuboid, cylinder, radius/diameter, direct water displacement, density, error spotting, 60-point German mock test and notebook examples.
+- [ ] Free-text explanation evaluation, browser/device QA, independent teacher review.

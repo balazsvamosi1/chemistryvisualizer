@@ -602,3 +602,6 @@ Four new guided lessons and independent measurement mode, diffusion concentratio
 
 ### Beta 0.2168 — phase transitions
 All six transitions with animated conserved particle markers, fixed mass and approximate isobaric mixture density/volume. Water anomaly and CO₂ sublimation/deposition. Corrected undefined gas animation variable. Includes accumulated Density and Bunsen branch changes. Browser QA pending.
+
+### Beta 0.2169 — Klasse 7 density exam preparation
+Dedicated school view with cuboid, cylinder (school π=3.14), direct graduated-cylinder displacement, notebook stone/cork examples, guided and independent calculation with units, and a German 60-point mock exam covering the six supplied task groups. Conceptual explanations in the mock exam use selected responses rather than free-text grading; automated scoring is not a teacher grade. Browser QA pending.
