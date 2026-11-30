@@ -69,7 +69,7 @@ function state(id,temperature){
   else phase=temperature<melt?'solid':temperature<boil?'liquid':'gas';
  }
  let density=null;
- if(phase==='solid')density=m.solidDensity;
+ if(phase==='solid'){density=m.solidDensity;const alpha={aluminum:23e-6,iron:12e-6,lead:29e-6}[id];if(alpha)density=m.solidDensity/(1+alpha*(Math.max(0,Math.min(100,temperature))-20))**3;}
  if(phase==='liquid')density=m.id==='water'?interpolate(waterLiquid,temperature):m.liquidDensity;
  if(phase==='gas')density=gasDensity(m.molarMass,temperature);
  const volume=density===null?null:SAMPLE_MASS/density;
@@ -89,7 +89,7 @@ function compare(left,right,temperature){
 function halton(n,b){let f=1,v=0;while(n){f/=b;v+=f*(n%b);n=Math.floor(n/b);}return v;}
 function particles(sample,time=0){
  const phase=sample.phase,kind=sample.material.structure;
- const animate=phase==='solid'?.0035:phase==='liquid'?.017:phase==='gas'?.04:.007;
+ const speed=Math.sqrt((sample.temperature+273.15)/293.15);const animate=phase==='solid'?.0035*speed:phase==='liquid'?.017*speed:phase==='gas'?.04:.007;
  // On two-phase boundaries the 50:50 drawing is ICONOGRAPHIC ONLY: the
  // phase fraction is unknown from temperature alone, and density stays null.
  return Array.from({length:72},(_,i)=>{
@@ -103,15 +103,15 @@ function particles(sample,time=0){
    y=.12+(Math.floor(i/4)%4)*.245;
    z=.10+Math.floor(i/16)*.186;
    if(kind==='molecular')x+=Math.floor(i/16)%2*.015;
-   x+=animate*Math.sin(time*.002+i*1.7);
+   x+=animate*Math.sin(time*.002*speed+i*1.7);
   }else if(part==='liquid'){
-   x=.18+.64*halton(i+11,2)+animate*Math.sin(time*.001+i*2);
-   y=.18+.64*halton(i+11,3)+animate*Math.cos(time*.0015+i);
+   x=.18+.64*halton(i+11,2)+animate*Math.sin(time*.001*speed+i*2);
+   y=.18+.64*halton(i+11,3)+animate*Math.cos(time*.0015*speed+i);
    z=.18+.64*halton(i+11,5);
   }else{
-   x=.07+.86*((halton(i+11,2)+time*.000075*(.5+i%7*.07))%1);
-   y=.07+.86*((halton(i+11,3)+time*.00006*(.4+i%5*.09))%1);
-   z=.07+.86*((halton(i+11,5)+time*.000065*(.6+i%4*.08))%1);
+   x=.07+.86*((halton(i+11,2)+time*.000075*speed*(.5+i%7*.07))%1);
+   y=.07+.86*((halton(i+11,3)+time*.00006*speed*(.4+i%5*.09))%1);
+   z=.07+.86*((halton(i+11,5)+time*.00006*speed5*(.6+i%4*.08))%1);
   }
   return {x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y)),z:Math.max(0,Math.min(1,z)),part,kind};
  });

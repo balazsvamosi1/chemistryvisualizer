@@ -587,3 +587,6 @@ Automated checks: **20/20 targeted headless Bunsen and education tests passed**.
 
 ### Bunsen Lab 2.6.3 (development branch)
 Adds gas regulating screw, selected-part highlighting, and interactive yellow/blue flame reference zones with textbook approximate temperatures in HU/DE/EN. No changes to existing combustion/flame test models. Heating experiments deferred in roadmap. Browser validation pending.
+
+### Density Lab textbook extension (development branch)
+Adds virtual regular-body, overflow and liquid density measurement using the existing density engine, calculation feedback, temperature-dependent schematic motion and a limited metal thermal expansion approximation. HU/DE/EN. Diffusion, internal energy, pressure instruments and heating curves deferred. Browser QA pending.

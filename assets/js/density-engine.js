@@ -243,5 +243,7 @@ function particleMarkers(id,count){
  return out;
 }
 
-return Object.freeze({MATERIALS,material,compute,dimensions,particles,waterResult,idealGasDensity,particlePlan,particleMarkers,particleMoles,teachingPlan,teachingMarkers,AVOGADRO,MAX_MARKERS});
+// Virtual laboratory: cm, cm³, g. Exact ideal readings, not instrument uncertainty.
+function measure(id,method,values){const m=material(id);if(!m||!['regular','displacement','liquid'].includes(method))throw new RangeError('Invalid sample or method');if(method==='liquid'?m.phase!=='liquid':m.phase!=='solid'||id==='salt'||id==='wood'||id==='ice')throw new RangeError('Sample incompatible with measurement');if(!Array.isArray(values)||values.length!==(method==='regular'?3:1)||values.some(v=>!finitePositive(v)))throw new RangeError('Invalid dimensions');const volume=method==='regular'?values.reduce((a,b)=>a*b,1):values[0];return {volume,mass:m.rho*volume,density:m.rho,kgM3:m.rho*1000};}
+return Object.freeze({MATERIALS,material,compute,dimensions,particles,waterResult,idealGasDensity,particlePlan,particleMarkers,particleMoles,teachingPlan,teachingMarkers,AVOGADRO,MAX_MARKERS,measure});
 });
