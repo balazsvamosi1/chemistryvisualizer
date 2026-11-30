@@ -9,3 +9,6 @@ Six phase transitions with conserved 72 markers, 100 g mass, phase fraction, end
 
 ## 0.2169 — Grade 7 worksheet
 All six task groups represented; calculation and unit selection scored together; conceptual items adapted to selected response. German mock exam intentionally uses school language. Numerical regression tests added, runtime execution pending. Not a guarantee of student attainment.
+
+## 0.2170 teacher follow-up
+All seven identified teaching areas addressed in source: formula recall, written working fields, base-area diagram, 1 mL scale and zoom, open error spotting, German explanation tasks, repeat exam variants. Remaining: automatic evaluation of mathematical working and open German explanations, verified browser usability and independent learner validation. Do not claim a validated 9.2 score.

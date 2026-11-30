@@ -308,3 +308,6 @@ Keep the static GitHub Pages experience and existing features; preserve current 
 
 - [x] Klasse 7 worksheet alignment: cuboid, cylinder, radius/diameter, direct water displacement, density, error spotting, 60-point German mock test and notebook examples.
 - [ ] Free-text explanation evaluation, browser/device QA, independent teacher review.
+
+- [x] School audit 0.2170: formula recall, working fields, cylinder area, 1 mL zoom, open explanations and varied retests.
+- [ ] Teacher/manual marking of open answers and workings; browser/mobile regression validation.

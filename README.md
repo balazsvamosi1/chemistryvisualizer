@@ -605,3 +605,6 @@ All six transitions with animated conserved particle markers, fixed mass and app
 
 ### Beta 0.2169 — Klasse 7 density exam preparation
 Dedicated school view with cuboid, cylinder (school π=3.14), direct graduated-cylinder displacement, notebook stone/cork examples, guided and independent calculation with units, and a German 60-point mock exam covering the six supplied task groups. Conceptual explanations in the mock exam use selected responses rather than free-text grading; automated scoring is not a teacher grade. Browser QA pending.
+
+### Beta 0.2170 — Grade 7 teaching audit
+Adds formula recall, written working, circle-area/cylinder illustration, 1 mL scale and magnified meniscus, open error and explanation tasks, and varied repeat mock exams. Open answers and written workings are explicitly self-reviewed, not automatically teacher-graded.
