@@ -243,7 +243,7 @@ function start(){
  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){draw(0);return;}
  let previous=-1000;
  function step(now){
-  if(mode!=='phase'||document.hidden){raf=null;return;}
+  if(mode!=='phase'||document.hidden||$('densitySection').classList.contains('hidden')||$('densityPhasePanel').hidden){raf=null;return;}
   if(now-previous>=90){lastTime=now;draw(now);previous=now;}
   raf=requestAnimationFrame(step);
  }
@@ -256,7 +256,7 @@ function show(value){
  $('densityViewPhase').setAttribute('aria-pressed',String(mode==='phase'));
  $('densityViewCompare').setAttribute('aria-pressed',String(mode==='compare'));
  if(mode==='phase'){render();start();}
- else {stop();window.ChemistryDensityLab?.render?.();}
+ else {stop();window.ChemistryDensityLab?.render?.();}window.DensityWorkspace?.syncPhase(mode);
 }
 function renderPresets(){
  const host=$('phaseComparePresets');host.replaceChildren();

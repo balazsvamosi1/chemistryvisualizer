@@ -12,3 +12,6 @@ All six task groups represented; calculation and unit selection scored together;
 
 ## 0.2170 teacher follow-up
 All seven identified teaching areas addressed in source: formula recall, written working fields, base-area diagram, 1 mL scale and zoom, open error spotting, German explanation tasks, repeat exam variants. Remaining: automatic evaluation of mathematical working and open German explanations, verified browser usability and independent learner validation. Do not claim a validated 9.2 score.
+
+## 0.2171 UI audit follow-up
+Focused workspace navigation, responsive school layout, active states, statistics, exam progress, enlarged inputs and result indicators. Scale inset repositioned. Existing public phase routes retained via sync hook. Actual browser/mobile QA pending; no verified UX score.

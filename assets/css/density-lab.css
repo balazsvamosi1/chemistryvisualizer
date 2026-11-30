@@ -188,3 +188,43 @@
  #densitySection .density-phase-controls{grid-template-columns:1fr}
  #densitySection .density-phase-controls>*{grid-column:1/-1}
 }
+
+/* 0.2171 focused Density workspaces and school UI */
+#densitySection [hidden]{display:none!important}
+#densitySection .density-main-nav,#densitySchool .ds-mode-nav,#densitySchool .ds-shape-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#densitySection .density-main-nav button,#densitySchool button{min-height:44px;padding:9px 14px;border:1px solid #577b91;border-radius:8px;background:#193b51;color:#edfaff;font:inherit;cursor:pointer;white-space:normal}
+#densitySection .density-main-nav button[aria-pressed=true],#densitySchool button[aria-pressed=true]{background:#215b69;border-color:#85e0e8;box-shadow:inset 0 0 0 1px #85e0e8;font-weight:700}
+#densitySection .density-main-nav button{flex:1 1 140px}
+#densitySection .density-sub-nav button{font-size:.9rem}
+#densitySchool{margin:12px 0;padding:clamp(12px,2vw,22px);line-height:1.55;min-width:0}
+#densitySchool h2{margin:0 0 10px;font-size:clamp(20px,2.4vw,27px)}
+#densitySchool .ds-mode-nav{padding:8px;background:#102e44;border-radius:10px}
+#densitySchool .ds-mode-nav button{flex:1 1 130px}
+#densitySchool .ds-shape-nav button{flex:1 1 120px}
+#densitySchool .ds-workspace{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}
+#densitySchool .ds-controls{display:grid;gap:10px;padding:12px;border:1px solid #42647a;border-radius:10px;background:#0e2539;min-width:0}
+#densitySchool .ds-controls:empty{display:none}
+#densitySchool .ds-visual{min-width:0}
+#densitySchool canvas{border-radius:8px;max-width:100%;height:auto;display:block}
+#densitySchool label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;min-width:0}
+#densitySchool .ds-slider{display:grid;grid-template-columns:1fr auto;gap:3px;margin:0;font-size:14px}
+#densitySchool .ds-slider input{grid-column:1/-1;min-height:28px;accent-color:#71d5ed}
+#densitySchool input:not([type=range]),#densitySchool select,#densitySchool textarea{box-sizing:border-box;min-height:44px;max-width:100%;min-width:0;padding:9px;border:1px solid #64869a;border-radius:7px;background:#102c40;color:#edfaff;font:inherit}
+#densitySchool textarea{display:block;width:100%;margin:8px 0;resize:vertical}
+#densitySchool input:not([type=range]){width:min(180px,100%)}
+#densitySchool button:focus-visible,#densitySchool input:focus-visible,#densitySchool select:focus-visible,#densitySchool textarea:focus-visible,#densityMainNav button:focus-visible{outline:3px solid #91e4ee;outline-offset:2px}
+#densitySchool .ds-results h4{margin:12px 0 4px;color:#bce9f1}
+#densitySchool .ds-results p{margin:5px 0;overflow-wrap:anywhere}
+#densitySchool .ds-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+#densitySchool .ds-stats>div{background:#163b50;border:1px solid #42647a;padding:10px;border-radius:8px;min-width:0}
+#densitySchool .ds-stats span,#densitySchool .ds-stats strong{display:block;overflow-wrap:anywhere}
+#densitySchool .ds-stats span{font-size:12px;color:#b7d6e5}
+#densitySchool .ds-stats strong{font-size:clamp(14px,1.8vw,20px);color:#c6f4f4;font-variant-numeric:tabular-nums}
+#densitySchool .ds-task:not(:empty),#densitySchool .ds-exam-question{padding:12px;margin:12px 0;border:1px solid #42647a;border-radius:10px;background:#102c40}
+#densitySchool .ds-exam-question[data-result=correct]{border-left:4px solid #69c9a0}
+#densitySchool .ds-exam-question[data-result=incorrect]{border-left:4px solid #e5a078}
+#densitySchool .ds-exam-question[data-result=manual]{border-left:4px solid #85b5d5}
+#densitySchool .ds-progress{padding:8px 12px;border-radius:8px;background:#153b50;margin:12px 0}
+#densitySchool progress{width:100%;height:12px;accent-color:#71d5ed}
+@media(max-width:760px){#densitySchool .ds-workspace{grid-template-columns:1fr;gap:10px}#densitySchool .ds-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#densitySchool .ds-visual{grid-row:1}#densitySchool .ds-stats>div{padding:7px}#densitySchool .ds-mode-nav button,#densitySection .density-main-nav button{flex:1 1 42%;font-size:14px;padding:8px}}
+@media(max-width:380px){#densitySchool .ds-controls{grid-template-columns:1fr}#densitySchool .ds-stats{grid-template-columns:1fr}#densitySchool .ds-shape-nav button{flex:1 1 100%}}

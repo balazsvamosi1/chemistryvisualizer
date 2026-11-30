@@ -608,3 +608,6 @@ Dedicated school view with cuboid, cylinder (school π=3.14), direct graduated-c
 
 ### Beta 0.2170 — Grade 7 teaching audit
 Adds formula recall, written working, circle-area/cylinder illustration, 1 mL scale and magnified meniscus, open error and explanation tasks, and varied repeat mock exams. Open answers and written workings are explicitly self-reviewed, not automatically teacher-graded.
+
+### Beta 0.2171 — Density workspace UI
+School, Explorer, Experiments and States of matter navigation; separate experiment subviews; responsive school controls/visual/results layout, selected modes, larger inputs, exam completion progress and result borders. Existing calculations retained. Source-level changes; browser QA pending.

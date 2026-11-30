@@ -311,3 +311,6 @@ Keep the static GitHub Pages experience and existing features; preserve current 
 
 - [x] School audit 0.2170: formula recall, working fields, cylinder area, 1 mL zoom, open explanations and varied retests.
 - [ ] Teacher/manual marking of open answers and workings; browser/mobile regression validation.
+
+- [x] Density UI refactor: focused workspaces, school responsive layout, exam progress, scale inset positioning.
+- [ ] Real-device viewport and route regression checks; adaptive exercise feedback and formula equivalence remain separate tasks.
