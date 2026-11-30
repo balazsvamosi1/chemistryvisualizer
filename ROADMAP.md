@@ -289,3 +289,9 @@ Keep the static GitHub Pages experience and existing features; preserve current 
 - [ ] Barometer and U-tube manometer in physics foundations.
 - [ ] Bulk density of porous brick/sponge and beverage comparison (composition dependent), instrument resolution and measurement uncertainty.
 - [ ] Guided Level 1 measurement integration and real-browser/mobile QA.
+
+## Density — hydrostatics extension (pp. 229–230)
+- [x] Buoyancy: fully submerged vs floating equilibrium, weight and buoyant-force arrows, displaced volume, material presets, numerical exercise.
+- [x] Hydrostatic pressure: depth, liquid density, absolute vs gauge pressure, textbook rounding toggle, numerical exercise.
+- [ ] Air pressure vs altitude, barometer and manometer in physics lab; specific heat and calorimetry in thermodynamics.
+- [ ] Browser/mobile validation and guided curriculum integration.

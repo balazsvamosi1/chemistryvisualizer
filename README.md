@@ -590,3 +590,6 @@ Adds gas regulating screw, selected-part highlighting, and interactive yellow/bl
 
 ### Density Lab textbook extension (development branch)
 Adds virtual regular-body, overflow and liquid density measurement using the existing density engine, calculation feedback, temperature-dependent schematic motion and a limited metal thermal expansion approximation. HU/DE/EN. Diffusion, internal energy, pressure instruments and heating curves deferred. Browser QA pending.
+
+### Density hydrostatics extension
+Adds interactive buoyancy and hydrostatic pressure with the existing density engine, HU/DE/EN. Textbook rounded values can be compared with g=9.81 and standard surface pressure. No deployment from feature branch.
