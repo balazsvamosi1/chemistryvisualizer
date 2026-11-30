@@ -300,3 +300,5 @@ Keep the static GitHub Pages experience and existing features; preserve current 
 ## Density teacher audit follow-up
 - [x] Independent measurement mode with hidden dimensions/volume inputs and tare calculation; four guided Level 1 lessons; diffusion history graph; corrected buoyancy formula label.
 - [ ] Six interactive phase transitions, animated buoyancy, collision illustration, genuine side-by-side porous and thermal expansion comparison, separate transfer checks, reciprocal density exercises, full browser QA and independent teacher validation. 9.2/10 target remains unverified.
+
+- [x] 0.2167: reciprocal density calculations, transfer checks, diffusion initial history and aspect ratio, readable mystery volumes, magnified thermal expansion with explicit scale.
