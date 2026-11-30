@@ -302,3 +302,6 @@ Keep the static GitHub Pages experience and existing features; preserve current 
 - [ ] Six interactive phase transitions, animated buoyancy, collision illustration, genuine side-by-side porous and thermal expansion comparison, separate transfer checks, reciprocal density exercises, full browser QA and independent teacher validation. 9.2/10 target remains unverified.
 
 - [x] 0.2167: reciprocal density calculations, transfer checks, diffusion initial history and aspect ratio, readable mystery volumes, magnified thermal expansion with explicit scale.
+
+- [x] Six phase-change animations with mass conservation and phase-fraction-derived volume/density (0.2168); gas animation reference error fixed.
+- [ ] Browser QA and independent educational validation; other simulation enhancements remain deferred.

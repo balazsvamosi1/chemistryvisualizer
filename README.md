@@ -599,3 +599,6 @@ Diffusion with removable barrier, two-colour concentration measurements, Brownia
 
 ### Density teacher audit follow-up
 Four new guided lessons and independent measurement mode, diffusion concentration history, corrected force formula. Existing lesson IDs preserved. Source review only; no claim of validated 9.2/10.
+
+### Beta 0.2168 — phase transitions
+All six transitions with animated conserved particle markers, fixed mass and approximate isobaric mixture density/volume. Water anomaly and CO₂ sublimation/deposition. Corrected undefined gas animation variable. Includes accumulated Density and Bunsen branch changes. Browser QA pending.

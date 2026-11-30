@@ -3,3 +3,6 @@ Basis: supplied textbook pages 212–223, 228–231 and chemistry 38–39. Focus
 
 ## Follow-up 0.2167
 Added reciprocal density/mass/volume exercises, distinct transfer questions for all four new guided lessons, readable 10 ml mystery samples, corrected diffusion plot initial sample and square simulation viewport, exaggerated thermal expansion display explicitly labeled 80×. Remaining: six transition animations, buoyancy dynamics, collision illustration, visual side-by-side comparisons, browser and independent learner checks. No verified numeric quality score.
+
+## 0.2168
+Six phase transitions with conserved 72 markers, 100 g mass, phase fraction, endpoint and instantaneous density/volume, water anomaly, CO₂ at 1 atm. Fixed undefined speed5 reference. Added regression tests; not run in browser. Other audit work remains deferred.

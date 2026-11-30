@@ -111,7 +111,7 @@ function particles(sample,time=0){
   }else{
    x=.07+.86*((halton(i+11,2)+time*.000075*speed*(.5+i%7*.07))%1);
    y=.07+.86*((halton(i+11,3)+time*.00006*speed*(.4+i%5*.09))%1);
-   z=.07+.86*((halton(i+11,5)+time*.00006*speed5*(.6+i%4*.08))%1);
+   z=.07+.86*((halton(i+11,5)+time*.000065*speed*(.6+i%4*.08))%1);
   }
   return {x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y)),z:Math.max(0,Math.min(1,z)),part,kind};
  });
@@ -126,5 +126,24 @@ const PRESETS=Object.freeze([
  Object.freeze({a:'sulfur',b:'paraffin',t:60}),
  Object.freeze({a:'iron',b:'aluminum',t:1500})
 ]);
-return Object.freeze({MATERIALS,PRESETS,material,state,compare,particles,gasDensity,MIN_T,MAX_T,SAMPLE_MASS});
+
+// Isobaric pure-substance phase-change model: fraction is imposed, not predicted from time.
+// Reference condensed densities approximate values at transition; gas uses ideal gas law.
+const TRANSITIONS=Object.freeze({
+ melting:['solid','liquid','melt'],freezing:['liquid','solid','melt'],
+ vaporization:['liquid','gas','boil'],condensation:['gas','liquid','boil'],
+ sublimation:['solid','gas','sublimation'],deposition:['gas','solid','sublimation']
+});
+function transition(id,key,fraction){
+ const m=material(id),spec=TRANSITIONS[key];
+ if(!m||!spec||!Number.isFinite(fraction)||fraction<0||fraction>1)throw new RangeError('Invalid transition');
+ const [from,to,point]=spec,temperature=m[point];
+ if(!Number.isFinite(temperature))throw new RangeError('Transition unavailable at 1 atm');
+ const density=phase=>phase==='gas'?gasDensity(m.molarMass,temperature):phase==='solid'?m.solidDensity:id==='water'?(point==='melt'?.99984:.9584):m.liquidDensity;
+ const a=density(from),b=density(to);
+ if(!(a>0&&b>0))throw new RangeError('Unknown phase density');
+ const volume=SAMPLE_MASS*((1-fraction)/a+fraction/b);
+ return {id,key,from,to,temperature,fraction,massGrams:SAMPLE_MASS,volumeCm3:volume,density:SAMPLE_MASS/volume,beforeDensity:a,afterDensity:b,beforeVolume:SAMPLE_MASS/a,afterVolume:SAMPLE_MASS/b,pressureAtm:1,material:m};
+}
+return Object.freeze({MATERIALS,PRESETS,material,state,compare,particles,gasDensity,MIN_T,MAX_T,SAMPLE_MASS,TRANSITIONS,transition});
 });
