@@ -284,10 +284,11 @@ Keep the static GitHub Pages experience and existing features; preserve current 
 ## Density — textbook review (pp. 212–218, 231 and chemistry pp. 38–39)
 - [x] Virtual density measurement: regular solid, overflow displacement and liquid mass by tare; density calculation and unit conversion (feature branch).
 - [x] Temperature-dependent schematic particle motion; approximate metal expansion at 0–100 °C, with boundary values outside this interval.
-- [ ] Diffusion and Brownian motion, particle trajectories and concentration gradient.
+- [x] Diffusion and Brownian motion: reflecting random-walk models, removable partition, concentration readout and tracer path (feature branch).
 - [ ] Internal energy vs temperature and evaporative cooling; heating/boiling curves with latent heat.
 - [ ] Barometer and U-tube manometer in physics foundations.
-- [ ] Bulk density of porous brick/sponge and beverage comparison (composition dependent), instrument resolution and measurement uncertainty.
+- [x] Dry bulk density: adjustable porosity and solid density, brick/sponge-like examples.
+- [ ] Beverage comparison (composition dependent), instrument resolution and measurement uncertainty.
 - [ ] Guided Level 1 measurement integration and real-browser/mobile QA.
 
 ## Density — hydrostatics extension (pp. 229–230)

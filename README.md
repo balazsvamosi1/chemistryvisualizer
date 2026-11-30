@@ -593,3 +593,6 @@ Adds virtual regular-body, overflow and liquid density measurement using the exi
 
 ### Density hydrostatics extension
 Adds interactive buoyancy and hydrostatic pressure with the existing density engine, HU/DE/EN. Textbook rounded values can be compared with g=9.81 and standard surface pressure. No deployment from feature branch.
+
+### Density particle motion extension
+Diffusion with removable barrier, two-colour concentration measurements, Brownian random-walk tracer, and adjustable dry porosity. Uses existing density engine; dimensionless stochastic illustration, not molecular dynamics. HU/DE/EN. No browser validation yet.
