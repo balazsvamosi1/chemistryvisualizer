@@ -596,3 +596,6 @@ Adds interactive buoyancy and hydrostatic pressure with the existing density eng
 
 ### Density particle motion extension
 Diffusion with removable barrier, two-colour concentration measurements, Brownian random-walk tracer, and adjustable dry porosity. Uses existing density engine; dimensionless stochastic illustration, not molecular dynamics. HU/DE/EN. No browser validation yet.
+
+### Density teacher audit follow-up
+Four new guided lessons and independent measurement mode, diffusion concentration history, corrected force formula. Existing lesson IDs preserved. Source review only; no claim of validated 9.2/10.

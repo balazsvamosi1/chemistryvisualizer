@@ -296,3 +296,7 @@ Keep the static GitHub Pages experience and existing features; preserve current 
 - [x] Hydrostatic pressure: depth, liquid density, absolute vs gauge pressure, textbook rounding toggle, numerical exercise.
 - [ ] Air pressure vs altitude, barometer and manometer in physics lab; specific heat and calorimetry in thermodynamics.
 - [ ] Browser/mobile validation and guided curriculum integration.
+
+## Density teacher audit follow-up
+- [x] Independent measurement mode with hidden dimensions/volume inputs and tare calculation; four guided Level 1 lessons; diffusion history graph; corrected buoyancy formula label.
+- [ ] Six interactive phase transitions, animated buoyancy, collision illustration, genuine side-by-side porous and thermal expansion comparison, separate transfer checks, reciprocal density exercises, full browser QA and independent teacher validation. 9.2/10 target remains unverified.
