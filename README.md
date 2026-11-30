@@ -584,3 +584,6 @@ Automated checks: **20/20 targeted headless Bunsen and education tests passed**.
 - Original Apache-2.0 implementation with no external runtime dependencies, compatible with GitHub Pages.
 
 <!-- Pages publication retry: Beta 0.2162 -->
+
+### Bunsen Lab 2.6.3 (development branch)
+Adds gas regulating screw, selected-part highlighting, and interactive yellow/blue flame reference zones with textbook approximate temperatures in HU/DE/EN. No changes to existing combustion/flame test models. Heating experiments deferred in roadmap. Browser validation pending.

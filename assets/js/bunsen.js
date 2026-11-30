@@ -147,6 +147,12 @@
  de:{tube:'Im Brennerrohr strömt das Gemisch aus Gas und zugeführter Luft nach oben.',collar:'Der drehbare Ring regelt die Luftzufuhr in das Brennerrohr.',holes:'Durch die Luftöffnungen strömt sauerstoffhaltige Luft ein.',inlet:'Der Gasanschluss verbindet den Brenner mit der Gasversorgung.',base:'Der schwere Standfuß sorgt für Stabilität.'},
  en:{tube:'The gas and incoming air mixture travels upward through the barrel.',collar:'Rotating the collar adjusts how much air enters the burner.',holes:'Oxygen-containing air enters through these openings.',inlet:'The gas inlet connects the burner to its gas supply.',base:'The heavy base keeps the burner upright.'}
  };
+ Object.assign(labels.hu,{valve:'Gázszabályozó csavar'});Object.assign(labels.de,{valve:'Gasregulierschraube'});Object.assign(labels.en,{valve:'Gas regulating screw'});
+ partDetails.hu.valve='A gázszabályozó csavar a gázáramlást, így főként a láng méretét szabályozza. Nem azonos a levegőszabályozóval.';
+ partDetails.de.valve='Die Gasregulierschraube regelt den Gasdurchfluss und damit vor allem die Flammengröße. Sie ist nicht die Luftregulierung.';
+ partDetails.en.valve='The gas regulating screw controls fuel flow and mainly flame size. It is separate from the air collar.';
+ const partNames=['tube','collar','holes','inlet','base','valve'];
+ const partBoxes={tube:[194,195,48,70],collar:[186,263,61,39],holes:[194,272,46,19],inlet:[246,291,96,32],base:[124,311,188,33],valve:[165,293,46,28]};
  const state={gas:false,gasFlow:65,air:60,sample:'none'};let selectedPart='tube';
  let mode='flame',ignited=false,loopLoaded=false,concentration=75,contamination=0,contaminationEnabled=false;
  let spectralZoom=false;
@@ -200,7 +206,7 @@
   $('bunsenSampleLabel').textContent=tr('sample');
   $('bunsenHeading').textContent=tr('title');$('bunsenIntro').textContent=tr('intro');
   $('bunsenPartsHeading').textContent=tr('parts');$('bunsenNote').textContent=tr('note');$('bunsenZone').textContent=tr('tip');
-  for(const name of ['tube','collar','holes','inlet','base']){const item=$('bunsenPart'+name);item.textContent=tr(name);item.style.fontWeight=selectedPart===name?'bold':'normal';item.style.cursor='pointer';item.setAttribute('tabindex','0');item.setAttribute('role','button');item.setAttribute('aria-pressed',String(selectedPart===name));} $('bunsenPartDetail').textContent=partDetails[lang()][selectedPart];
+  for(const name of partNames){const item=$('bunsenPart'+name);item.textContent=tr(name);item.style.fontWeight=selectedPart===name?'bold':'normal';item.style.cursor='pointer';item.setAttribute('tabindex','0');item.setAttribute('role','button');item.setAttribute('aria-pressed',String(selectedPart===name));} $('bunsenPartDetail').textContent=partDetails[lang()][selectedPart];const highlight=$('bunsenPartHighlight')?.firstElementChild;if(highlight){const box=partBoxes[selectedPart];['x','y','width','height'].forEach((k,i)=>highlight.setAttribute(k,box[i]));}
   const opts=$('bunsenSample').options;
   for(const option of opts){option.textContent=science.samples[option.value]?.[lang()]||option.value}
   $('bunsenMode').textContent=tr('mode')+': '+tr(!a.lit?'unlit':a.mode==='luminous'?'bright':a.mode==='nonluminous'?'blue':'transition');
@@ -250,7 +256,7 @@
   $('bunsenHotSpotCaption').textContent=showHotSpot?auditText[lang()].hot:auditText[lang()].noZone;
   svg.classList.toggle('bunsen-burning',a.lit);
   svg.classList.toggle('bunsen-metal',a.lit&&a.sparks);
-  svg.setAttribute('aria-label',tr('title'));
+  svg.setAttribute('aria-label',tr('title'));window.BunsenFlameZones?.render({appearance:a,selected,mode,language:lang()});
  }
  const open=()=>{document.querySelectorAll('main > section').forEach(n=>n.classList.add('hidden'));document.querySelectorAll('.tabs > button').forEach(n=>n.classList.remove('active'));section.classList.remove('hidden');tab.classList.add('active');update()};
  tab.addEventListener('click',open);
@@ -259,7 +265,7 @@
  $('bunsenGasFlow').addEventListener('input',e=>{state.gasFlow=Number(e.target.value);if(state.gasFlow===0)ignited=false;update()});
  $('bunsenSample').addEventListener('change',e=>{state.sample=e.target.value;loopLoaded=mode==='flame'&&state.sample!=='none';renderSpectrum();update()});
  ['hu','de','en'].forEach(id=>$(id)?.addEventListener('click',()=>update()));
- for(const name of ['tube','collar','holes','inlet','base']){const item=$('bunsenPart'+name);const select=()=>{selectedPart=name;update()};item.addEventListener('click',select);item.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select()}})}
+ for(const name of partNames){const item=$('bunsenPart'+name);const select=()=>{selectedPart=name;update()};item.addEventListener('click',select);item.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select()}})}
  
  $('bunsenModeFlame').onclick=()=>{mode='flame';rebuildSamples();loopLoaded=state.sample!=='none';renderSpectrum();update()};
  $('bunsenModeMetal').onclick=()=>{mode='metal';loopLoaded=false;rebuildSamples();renderSpectrum();update()};
@@ -275,6 +281,7 @@
   // Classroom task evaluation consumes the actual student-operated controls.
   refresh:()=>update()
  };
-  $('bunsenAir').value=state.air;$('bunsenGasFlow').value=state.gasFlow;
+  const svgParts={bunsenCollarAssembly:'collar',bunsenGasValve:'valve'};for(const [id,name] of Object.entries(svgParts)){const node=$(id);if(node){node.style.cursor='pointer';node.addEventListener('click',()=>{selectedPart=name;update();});}}
+ $('bunsenAir').value=state.air;$('bunsenGasFlow').value=state.gasFlow;
  rebuildSamples();renderSpectrum();update();
 })();

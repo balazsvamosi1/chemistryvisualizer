@@ -273,3 +273,10 @@ P0: NAV-QA and B3 reachability/measurement validation first; then CHEM-8B and CH
 
 ## Constraints
 Keep the static GitHub Pages experience and existing features; preserve current PolyForm Strict project terms and existing third-party rights; audit external dependencies. Maintain scientific model disclosures. No compulsory accounts, backend or time pressure for basic learning. All feature changes should have numerical and UI regression coverage as appropriate. Do not treat a successful commit as proof of deployment or browser operation.
+
+## Bunsen Lab — textbook heating follow-up (deferred)
+- [x] Burner gas regulating screw, component highlighting and localized textbook flame zones (feature branch).
+- [ ] Virtual heating of solids with crucible tongs; test-tube and beaker heating with appropriate equipment.
+- [ ] Evaporating dish, salt solution concentration and crystallization; energy/temperature/time curves and heat losses.
+- [ ] Supervised-lab safety concepts: fill level, tube direction, boiling delay, boiling chips, flammable liquids, hair and protective equipment; virtual error identification.
+- [ ] Integrate heating exercises into guided learning and assessments after separate approval.
