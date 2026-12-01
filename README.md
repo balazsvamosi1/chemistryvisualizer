@@ -611,3 +611,6 @@ Adds formula recall, written working, circle-area/cylinder illustration, 1 mL sc
 
 ### Beta 0.2171 — Density workspace UI
 School, Explorer, Experiments and States of matter navigation; separate experiment subviews; responsive school controls/visual/results layout, selected modes, larger inputs, exam completion progress and result borders. Existing calculations retained. Source-level changes; browser QA pending.
+
+### Beta 0.2172 — textbook density visuals
+Explorer presets directly above original comparison; original density-lab.js and density-engine.js untouched. Textbook-inspired brick/sponge, phase arrangement, water/ice and thermal expansion cards. Shared shaded particle/cuboid renderer for supplemental views, phase animation restart on reopening and hidden diffusion loop stop. Schematic visuals, dry illustrative porosity and magnified expansion. Browser QA pending.

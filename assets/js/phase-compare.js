@@ -204,10 +204,7 @@ function drawCube(ctx,sample,zoom,ms){
  for(const part of particles){
   const p=part.screen;
   const rad=part.part==='gas'?3.6:4.3;
-  ctx.beginPath();ctx.arc(p.x,p.y,rad,0,Math.PI*2);
-  ctx.fillStyle=part.part==='gas'?'#9fe4c2':part.part==='solid'?'#bee4ef':sample.material.color;
-  ctx.globalAlpha=part.part==='unknown'?.25:.9;ctx.fill();ctx.globalAlpha=1;
-  ctx.strokeStyle='#10354d';ctx.lineWidth=.65;ctx.stroke();
+  ctx.globalAlpha=part.part==='unknown'?.25:.95;window.DensityVisuals.sphere(ctx,p.x,p.y,rad+1,part.part==='gas'?'#9fe4c2':part.part==='solid'?'#bee4ef':sample.material.color);ctx.globalAlpha=1;
  }
  // Always mark that the same mass is visualized on both sides.
  ctx.fillStyle='#c4e7f3';ctx.font='600 13px system-ui';
@@ -306,7 +303,7 @@ for(const [side,index] of [['A',0],['B',1]]){
  $('phaseJump'+side+'Boil').addEventListener('click',()=>goToTransition(index,'boil'));
 }
 for(const key of ['hu','de','en'])$(key)?.addEventListener('click',()=>queueMicrotask(localize));
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(mode==='phase')start();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(mode==='phase')start();});if(typeof MutationObserver!=='undefined'){const watch=new MutationObserver(()=>{if(mode==='phase'&&!document.hidden&&!$('densitySection').classList.contains('hidden')&&!$('densityPhasePanel').hidden){draw(lastTime);start();}else stop();});watch.observe($('densitySection'),{attributes:true,attributeFilter:['class']});watch.observe($('densityPhasePanel'),{attributes:true,attributeFilter:['hidden']});}
 populateSelectors();localize();show('compare');
 window.ChemistryPhaseCompare={showComparison:()=>show('compare'),showPhase:()=>show('phase'),getSnapshot:snapshots,
  select:(a,b,t)=>{

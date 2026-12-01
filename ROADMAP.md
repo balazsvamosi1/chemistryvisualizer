@@ -314,3 +314,6 @@ Keep the static GitHub Pages experience and existing features; preserve current 
 
 - [x] Density UI refactor: focused workspaces, school responsive layout, exam progress, scale inset positioning.
 - [ ] Real-device viewport and route regression checks; adaptive exercise feedback and formula equivalence remain separate tasks.
+
+- [x] Textbook p.216 visuals and integrated presets; original comparison renderer preserved.
+- [ ] Real-device animation regression, physical collision visualization and additional refinement of supplemental hydro/measurement illustrations.

@@ -15,3 +15,6 @@ All seven identified teaching areas addressed in source: formula recall, written
 
 ## 0.2171 UI audit follow-up
 Focused workspace navigation, responsive school layout, active states, statistics, exam progress, enlarged inputs and result indicators. Scale inset repositioned. Existing public phase routes retained via sync hook. Actual browser/mobile QA pending; no verified UX score.
+
+## 0.2172 visual consolidation
+Textbook-inspired examples integrated in Explorer; unchanged original comparison engine and renderer. Supplemental phase and particle rendering improved, phase animation resumes after reopening, hidden motion stops. Actual browser testing pending.
