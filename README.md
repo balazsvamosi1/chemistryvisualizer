@@ -614,3 +614,6 @@ School, Explorer, Experiments and States of matter navigation; separate experime
 
 ### Beta 0.2172 — textbook density visuals
 Explorer presets directly above original comparison; original density-lab.js and density-engine.js untouched. Textbook-inspired brick/sponge, phase arrangement, water/ice and thermal expansion cards. Shared shaded particle/cuboid renderer for supplemental views, phase animation restart on reopening and hidden diffusion loop stop. Schematic visuals, dry illustrative porosity and magnified expansion. Browser QA pending.
+
+### Beta 0.2173 — school displacement body
+Stone geometry scales with the cube root of volume; symbolic density shading changes with mass at fixed volume. Dry body visible before immersion. Cork example corrected to 52–66 mL. Original Density renderer untouched. Browser QA pending.
